@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="http://xml.exciting-code.org/info.xsl" type="text/xsl"?>
+<info date="2022-12-12" time="17:43:27" versionhash="105f7a19cab06c6031abee9e822892a19aaff011" title="Al">
+  <groundstate status="finished">
+    <scl>
+      <iter iteration="1" rms="0.15160481854562288" rmslog10="-0.819286995046" deltae="242.56820358731608" deltaelog10="2.38483387192" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="2.6351952714388369E-002" chgdstlog10="-1.57918719747" fermidos="771.311578993">
+        <energies totalEnergy="-242.568203587" fermiEnergy="0.262481934275" sum-of-eigenvalues="-129.109106910" electronic-kinetic="243.660428570" core-electron-kinetic="0.00000000000" Coulomb="-467.574690514" Coulomb-potential="-348.691002385" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.321082826" Hartree="74.8150402208" Madelung="-293.229189321" xc-potential="-24.0785330951" exchange="-18.1376483820" correlation="-0.516293262106"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1367706573E-02" valence="9.000000000" interstitial="2.102443900" muffin-tin-total="10.89755610">
+          <atom species="Al" muffin-tin="10.89755610"/>
+        </charges>
+        <timing timetot="0.681657314301" timeinit="0.339076042175" timemat="0.262618064880E-02" timefv="0.500178337097E-02" timesv="0.00000000000" timerho="0.268347263336E-01" timepot="0.307982683182" timefor="0.135898590088E-03"/>
+      </iter>
+      <iter iteration="2" rms="0.11551514960551867" rmslog10="-0.937361055091" deltae="6.3464847405811042E-002" deltaelog10="-1.19746675982" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="3.8587472618795604E-004" chgdstlog10="-3.41355366568" fermidos="771.309268504">
+        <energies totalEnergy="-242.631668435" fermiEnergy="0.261658248545" sum-of-eigenvalues="-129.168353905" electronic-kinetic="243.579558139" core-electron-kinetic="0.00000000000" Coulomb="-467.557345152" Coulomb-potential="-348.669441674" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.307952814" Hartree="74.8192555699" Madelung="-293.222624315" xc-potential="-24.0784703707" exchange="-18.1376089879" correlation="-0.516272434234"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1360545896E-02" valence="9.000000000" interstitial="2.100500151" muffin-tin-total="10.89949985">
+          <atom species="Al" muffin-tin="10.89949985"/>
+        </charges>
+        <timing itertime="0.247797012329" timetot="0.831207513809" timeinit="0.339076042175" timemat="0.371503829956E-02" timefv="0.688362121582E-02" timesv="0.00000000000" timerho="0.371210575104E-01" timepot="0.444129943848" timefor="0.281810760498E-03"/>
+      </iter>
+      <iter iteration="3" rms="8.5288714790713330E-002" rmslog10="-1.06910842989" deltae="5.9221558188511381E-002" deltaelog10="-1.22752017000" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="2.6803087370056740E-004" chgdstlog10="-3.57181517797" fermidos="771.309281637">
+        <energies totalEnergy="-242.690889993" fermiEnergy="0.260979967110" sum-of-eigenvalues="-129.216771578" electronic-kinetic="243.521467019" core-electron-kinetic="0.00000000000" Coulomb="-467.557527397" Coulomb-potential="-348.658499883" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.319259096" Hartree="74.8303796067" Madelung="-293.228277456" xc-potential="-24.0797387149" exchange="-18.1385646683" correlation="-0.516264946468"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1354751339E-02" valence="9.000000000" interstitial="2.098916802" muffin-tin-total="10.90108320">
+          <atom species="Al" muffin-tin="10.90108320"/>
+        </charges>
+        <timing itertime="0.276407003403" timetot="1.01678133011" timeinit="0.339076042175" timemat="0.520133972168E-02" timefv="0.877547264099E-02" timesv="0.00000000000" timerho="0.462286472321E-01" timepot="0.616914749146" timefor="0.585079193115E-03"/>
+      </iter>
+      <iter iteration="4" rms="1.5063897423469928E-003" rmslog10="-2.82206265028" deltae="8.8990789420165584E-002" deltaelog10="-1.05065494067" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="8.2745295062796058E-004" chgdstlog10="-3.08225669104" fermidos="771.310926907">
+        <energies totalEnergy="-242.779880782" fermiEnergy="0.259257591713" sum-of-eigenvalues="-129.312015561" electronic-kinetic="243.371405081" core-electron-kinetic="0.00000000000" Coulomb="-467.498406323" Coulomb-potential="-348.606203618" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.253313212" Hartree="74.8235547970" Madelung="-293.195304514" xc-potential="-24.0772170241" exchange="-18.1366613311" correlation="-0.516218209201"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1343584507E-02" valence="9.000000000" interstitial="2.095569249" muffin-tin-total="10.90443075">
+          <atom species="Al" muffin-tin="10.90443075"/>
+        </charges>
+        <timing itertime="0.249774694443" timetot="1.15764403343" timeinit="0.339076042175" timemat="0.808334350586E-02" timefv="0.121119022369E-01" timesv="0.00000000000" timerho="0.590810775757E-01" timepot="0.738568544388" timefor="0.723123550415E-03"/>
+      </iter>
+      <iter iteration="5" rms="1.4676805663244924E-003" rmslog10="-2.83336845626" deltae="6.4702627878801877E-002" deltaelog10="-1.18907808023" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="3.5274042318612426E-004" chgdstlog10="-3.45254476840" fermidos="771.313207385">
+        <energies totalEnergy="-242.844583410" fermiEnergy="0.259143929578" sum-of-eigenvalues="-129.349418953" electronic-kinetic="243.358813470" core-electron-kinetic="0.00000000000" Coulomb="-467.546995349" Coulomb-potential="-348.626390687" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.330304195" Hartree="74.8519567541" Madelung="-293.233800005" xc-potential="-24.0818417363" exchange="-18.1401663418" correlation="-0.516235189751"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1339387251E-02" valence="9.000000000" interstitial="2.095002953" muffin-tin-total="10.90499705">
+          <atom species="Al" muffin-tin="10.90499705"/>
+        </charges>
+        <timing itertime="0.234178066254" timetot="1.29053878784" timeinit="0.339076042175" timemat="0.920724868774E-02" timefv="0.140209197998E-01" timesv="0.00000000000" timerho="0.682287216187E-01" timepot="0.859162569046" timefor="0.843286514282E-03"/>
+      </iter>
+      <iter iteration="6" rms="1.5020194438450650E-004" rmslog10="-3.82332444529" deltae="2.6257476759298015E-002" deltaelog10="-1.58074701024" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="1.2574006710911446E-004" chgdstlog10="-3.90052631220" fermidos="771.314177710">
+        <energies totalEnergy="-242.818325933" fermiEnergy="0.259195618017" sum-of-eigenvalues="-129.333500196" electronic-kinetic="243.364968059" core-electron-kinetic="0.00000000000" Coulomb="-467.528229870" Coulomb-potential="-348.618380002" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.300783923" Hartree="74.8412019605" Madelung="-293.219039869" xc-potential="-24.0800882525" exchange="-18.1388348404" correlation="-0.516229281334"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341118125E-02" valence="9.000000000" interstitial="2.095218471" muffin-tin-total="10.90478153">
+          <atom species="Al" muffin-tin="10.90478153"/>
+        </charges>
+        <timing itertime="0.229439020157" timetot="1.40521717072" timeinit="0.339076042175" timemat="0.111162662506E-01" timefv="0.158963203430E-01" timesv="0.00000000000" timerho="0.761916637421E-01" timepot="0.961969614029" timefor="0.967264175415E-03"/>
+      </iter>
+      <iter iteration="7" rms="2.4429103420830757E-005" rmslog10="-4.61209247189" deltae="3.6335964436489121E-003" deltaelog10="-2.43966330819" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="2.9355141590074086E-005" chgdstlog10="-4.53231582053" fermidos="771.311145483">
+        <energies totalEnergy="-242.814692337" fermiEnergy="0.259197564050" sum-of-eigenvalues="-129.331857351" electronic-kinetic="243.364668276" core-electron-kinetic="0.00000000000" Coulomb="-467.524558696" Coulomb-potential="-348.616782521" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295039055" Hartree="74.8391282668" Madelung="-293.216167435" xc-potential="-24.0797431059" exchange="-18.1385743956" correlation="-0.516227521778"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341307918E-02" valence="9.000000000" interstitial="2.095237895" muffin-tin-total="10.90476210">
+          <atom species="Al" muffin-tin="10.90476210"/>
+        </charges>
+        <timing itertime="0.247962236404" timetot="1.53642511368" timeinit="0.339076042175" timemat="0.122151374817E-01" timefv="0.178153514862E-01" timesv="0.00000000000" timerho="0.831015110016E-01" timepot="1.08313393593" timefor="0.108313560486E-02"/>
+      </iter>
+      <iter iteration="8" rms="5.4242166857483730E-006" rmslog10="-5.26566296967" deltae="3.1360151797343860E-004" deltaelog10="-3.50362184380" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="2.7747865663186177E-006" chgdstlog10="-5.55677041673" fermidos="771.310460657">
+        <energies totalEnergy="-242.815005939" fermiEnergy="0.259198259819" sum-of-eigenvalues="-129.331992855" electronic-kinetic="243.364743932" core-electron-kinetic="0.00000000000" Coulomb="-467.524923550" Coulomb-potential="-348.616961656" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295589629" Hartree="74.8393139866" Madelung="-293.216442723" xc-potential="-24.0797751309" exchange="-18.1385986138" correlation="-0.516227706428"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341293139E-02" valence="9.000000000" interstitial="2.095239632" muffin-tin-total="10.90476037">
+          <atom species="Al" muffin-tin="10.90476037"/>
+        </charges>
+        <timing itertime="0.222536802292" timetot="1.63825917244" timeinit="0.339076042175" timemat="0.133550167084E-01" timefv="0.196435451508E-01" timesv="0.00000000000" timerho="0.914433002472E-01" timepot="1.17353916168" timefor="0.120210647583E-02"/>
+      </iter>
+      <iter iteration="9" rms="5.0919072290102817E-007" rmslog10="-6.29311951749" deltae="1.2224121078929784E-004" deltaelog10="-3.91278235710" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="9.6616550057859525E-007" chgdstlog10="-6.01494847417" fermidos="771.311110644">
+        <energies totalEnergy="-242.815128180" fermiEnergy="0.259198230031" sum-of-eigenvalues="-129.332048423" electronic-kinetic="243.364754641" core-electron-kinetic="0.00000000000" Coulomb="-467.525047684" Coulomb-potential="-348.617016331" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295783220" Hartree="74.8393834447" Madelung="-293.216539518" xc-potential="-24.0797867333" exchange="-18.1386073709" correlation="-0.516227766247"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341286743E-02" valence="9.000000000" interstitial="2.095239117" muffin-tin-total="10.90476088">
+          <atom species="Al" muffin-tin="10.90476088"/>
+        </charges>
+        <timing itertime="0.239666938782" timetot="1.77470040321" timeinit="0.339076042175" timemat="0.151219367981E-01" timefv="0.215563774109E-01" timesv="0.00000000000" timerho="0.977480411530E-01" timepot="1.29940390587" timefor="0.179409980774E-02"/>
+      </iter>
+      <iter iteration="10" rms="3.0080791073936533E-008" rmslog10="-7.52171074672" deltae="9.0299135990790091E-006" deltaelog10="-5.04431640513" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="9.8801737582615809E-008" chgdstlog10="-7.00523541760" fermidos="771.312357835">
+        <energies totalEnergy="-242.815119150" fermiEnergy="0.259198217963" sum-of-eigenvalues="-129.332044797" electronic-kinetic="243.364752213" core-electron-kinetic="0.00000000000" Coulomb="-467.525036956" Coulomb-potential="-348.617011237" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295766859" Hartree="74.8393778109" Madelung="-293.216531338" xc-potential="-24.0797857723" exchange="-18.1386066451" correlation="-0.516227761111"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341287226E-02" valence="9.000000000" interstitial="2.095239117" muffin-tin-total="10.90476088">
+          <atom species="Al" muffin-tin="10.90476088"/>
+        </charges>
+        <timing itertime="0.217056035995" timetot="1.87343144417" timeinit="0.339076042175" timemat="0.173830986023E-01" timefv="0.235424041748E-01" timesv="0.00000000000" timerho="0.103957891464" timepot="1.38755989075" timefor="0.191211700439E-02"/>
+      </iter>
+      <iter iteration="11" rms="2.4119569164266312E-008" rmslog10="-7.61763045405" deltae="2.3961564465935226E-007" deltaelog10="-6.62048482999" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="2.1109290123164447E-008" chgdstlog10="-7.67552637118" fermidos="771.311429935">
+        <energies totalEnergy="-242.815118910" fermiEnergy="0.259198219602" sum-of-eigenvalues="-129.332044406" electronic-kinetic="243.364753086" core-electron-kinetic="0.00000000000" Coulomb="-467.525037563" Coulomb-potential="-348.617011684" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295767626" Hartree="74.8393779709" Madelung="-293.216531721" xc-potential="-24.0797858081" exchange="-18.1386066723" correlation="-0.516227761204"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341287228E-02" valence="9.000000000" interstitial="2.095239128" muffin-tin-total="10.90476087">
+          <atom species="Al" muffin-tin="10.90476087"/>
+        </charges>
+        <timing itertime="0.246489048004" timetot="2.01353120804" timeinit="0.339076042175" timemat="0.184922218323E-01" timefv="0.254442691803E-01" timesv="0.00000000000" timerho="0.115280151367" timepot="1.51308727264" timefor="0.215125083923E-02"/>
+      </iter>
+      <iter iteration="12" rms="1.7030381923689704E-008" rmslog10="-7.76877561243" deltae="3.2847759712240077E-007" deltaelog10="-6.48349424491" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="5.8704574543586273E-009" chgdstlog10="-8.23132805511" fermidos="771.311111834">
+        <energies totalEnergy="-242.815118582" fermiEnergy="0.259198220153" sum-of-eigenvalues="-129.332044159" electronic-kinetic="243.364753316" core-electron-kinetic="0.00000000000" Coulomb="-467.525037474" Coulomb-potential="-348.617011680" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295767452" Hartree="74.8393778862" Madelung="-293.216531634" xc-potential="-24.0797857956" exchange="-18.1386066628" correlation="-0.516227761131"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341287240E-02" valence="9.000000000" interstitial="2.095239128" muffin-tin-total="10.90476087">
+          <atom species="Al" muffin-tin="10.90476087"/>
+        </charges>
+        <timing itertime="0.225865125656" timetot="2.12105345726" timeinit="0.339076042175" timemat="0.198342800140E-01" timefv="0.273811817169E-01" timesv="0.00000000000" timerho="0.121885538101" timepot="1.61041307449" timefor="0.246334075928E-02"/>
+      </iter>
+      <iter iteration="13" rms="1.0856504669238149E-008" rmslog10="-7.96430997652" deltae="7.9500210858896025E-008" deltaelog10="-7.09963171946" dforcemax="0.0000000000000000" dforcemaxlog10="0.00000000000" chgdst="8.3856868805385463E-010" chgdstlog10="-9.07646135808" fermidos="771.311068246">
+        <energies totalEnergy="-242.815118502" fermiEnergy="0.259198220437" sum-of-eigenvalues="-129.332044107" electronic-kinetic="243.364753342" core-electron-kinetic="0.00000000000" Coulomb="-467.525037424" Coulomb-potential="-348.617011659" nuclear-nuclear="-44.0686479079" electron-nuclear="-498.295767374" Hartree="74.8393778575" Madelung="-293.216531595" xc-potential="-24.0797857908" exchange="-18.1386066592" correlation="-0.516227761116"/>
+        <charges totalcharge="13.00000000" core="4.000000000" core_leakage="0.1341287243E-02" valence="9.000000000" interstitial="2.095239128" muffin-tin-total="10.90476087">
+          <atom species="Al" muffin-tin="10.90476087"/>
+        </charges>
+        <timing itertime="0.254215955734" timetot="2.25161528587" timeinit="0.339076042175" timemat="0.219671726227E-01" timefv="0.310363769531E-01" timesv="0.00000000000" timerho="0.128166198730" timepot="1.72876405716" timefor="0.260543823242E-02"/>
+      </iter>
+      <structure forceMax="0.00000000000">
+        <crystal unitCellVolume="105.4687500" BrillouinZoneVolume="2.351883505" nktot="0" ngridk="2    2    2">
+          <basevect>3.750000000       3.750000000       0.000000000</basevect>
+          <basevect>3.750000000       0.000000000       3.750000000</basevect>
+          <basevect>0.000000000       3.750000000       3.750000000</basevect>
+          <reciprvect>0.8377580410      0.8377580410     -0.8377580410</reciprvect>
+          <reciprvect>0.8377580410     -0.8377580410      0.8377580410</reciprvect>
+          <reciprvect>-0.8377580410      0.8377580410      0.8377580410</reciprvect>
+        </crystal>
+        <species chemicalSymbol="Al">
+          <atom x="0.00000000000" y="0.00000000000" z="0.00000000000">
+            <forces Magnitude="0.00000000000">
+              <Hellmann-Feynman x="0.00000000000" y="0.00000000000" z="0.00000000000"/>
+              <core-correction x="0.00000000000" y="0.00000000000" z="0.00000000000"/>
+              <IBS x="0.00000000000" y="0.00000000000" z="0.00000000000"/>
+              <totalforce x="0.00000000000" y="0.00000000000" z="0.00000000000"/>
+            </forces>
+          </atom>
+        </species>
+      </structure>
+    </scl>
+  </groundstate>
+</info>

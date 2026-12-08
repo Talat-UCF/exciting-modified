@@ -1,0 +1,40 @@
+.SUFFIXES:
+.SUFFIXES: .@OBJEXT@ .a .f90 .F90 .m4 .exe .xml
+
+BUILD_TARGETS=@BUILD_TARGETS@
+
+VPATH=@VPATH@
+compile_prefix=@OBJSDIR@
+install_prefix=@prefix@
+LIB_DIR=$(compile_prefix)/lib
+MOD_DIR=$(compile_prefix)/finclude
+
+FPP=@FPP@
+FC=@FC@
+RANLIB=@RANLIB@
+
+FFLAGS=@FCFLAGS@ @DEFS@
+FPPFLAGS=@FPPFLAGS@ @DEFS@
+LDFLAGS=@LDFLAGS@
+
+INC_PREFIX=-I
+MOD_PREFIX=@FC_MODINC@
+LIB_PREFIX=-L
+#
+MOD_EXT=@FC_MODEXT@
+MKDIR_P=@MKDIR_P@
+INSTALL=@INSTALL@
+OBJEXT=@OBJEXT@
+EXEEXT=@EXEEXT@
+LIBEXT=@LIBEXT@
+LINK_O_FLAG=-o
+
+#INCFLAGS must be set by the user makefile
+
+#Dependency rules are created by autoconf according to whether
+#discrete preprocessing is necessary or not.
+.F90.@OBJEXT@:
+	$(FC) -c $(FFLAGS) $(INCFLAGS) $(FCFLAGS)  $<
+.f90.@OBJEXT@:
+	$(FC) -c $(FFLAGS) $(INCFLAGS) $(FCFLAGS)  $<
+

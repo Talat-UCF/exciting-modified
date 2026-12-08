@@ -1,0 +1,232 @@
+<?xml version="1.0"?>
+<?xml-stylesheet href="http://xml.exciting-code.org/info.xsl" type="text/xsl"?>
+<info date="2022-09-26" time="13:25:31" versionhash="857b78c25a3bf566878cbdb26efd4618f4636ab8" title="TiO2_rutile">
+  <groundstate status="finished">
+    <scl>
+      <iter iteration="1" rms="1.05261184625107" rmslog10="0.222682533238E-01" deltae="1999.03922006499" deltaelog10="3.30082131482" chgdst="0.106234534028859" chgdstlog10="-0.973734282688" fermidos="0.00000000000">
+        <energies totalEnergy="-1999.03922006" fermiEnergy="0.204720259277" sum-of-eigenvalues="-1148.71123601" electronic-kinetic="2028.70915165" core-electron-kinetic="0.00000000000" Coulomb="-3911.59709169" Coulomb-potential="-3025.72003371" nuclear-nuclear="-302.520198832" electron-nuclear="-4192.43375201" Hartree="583.356859149" Madelung="-2398.73707484" xc-potential="-151.700353949" exchange="-112.689756406" correlation="-3.46152361401"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1149607261E-05" valence="48.00000000" interstitial="6.273496245" muffin-tin-total="69.72650376">
+          <atom species="Ti" muffin-tin="18.13266161"/>
+          <atom species="Ti" muffin-tin="18.13266161"/>
+          <atom species="O" muffin-tin="8.365295135"/>
+          <atom species="O" muffin-tin="8.365295135"/>
+          <atom species="O" muffin-tin="8.365295135"/>
+          <atom species="O" muffin-tin="8.365295135"/>
+        </charges>
+        <timing timetot="1.37695312500" timeinit="0.514211177826" timemat="0.974020957947E-01" timefv="0.569839477539E-01" timesv="0.00000000000" timerho="0.801925659180E-01" timepot="0.628163337708" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="2" rms="0.762872355670655" rmslog10="-0.117548122419" deltae="6.41971282228224" deltaelog10="0.807515600890" chgdst="5.482883158847271E-002" chgdstlog10="-1.26099100891" fermidos="0.00000000000">
+        <energies totalEnergy="-2005.45893289" fermiEnergy="0.213454525086" sum-of-eigenvalues="-1150.37231938" electronic-kinetic="2022.25942188" core-electron-kinetic="0.00000000000" Coulomb="-3912.11692633" Coulomb-potential="-3021.64621294" nuclear-nuclear="-302.520198832" electron-nuclear="-4197.54724206" Hartree="587.950514558" Madelung="-2401.29381986" xc-potential="-150.985528322" exchange="-112.120349088" correlation="-3.48107934789"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1103786570E-05" valence="48.00000000" interstitial="7.136440344" muffin-tin-total="68.86355966">
+          <atom species="Ti" muffin-tin="18.70409058"/>
+          <atom species="Ti" muffin-tin="18.70409058"/>
+          <atom species="O" muffin-tin="7.863844624"/>
+          <atom species="O" muffin-tin="7.863844624"/>
+          <atom species="O" muffin-tin="7.863844624"/>
+          <atom species="O" muffin-tin="7.863844624"/>
+        </charges>
+        <timing itertime="1.25281596184" timetot="2.03152823448" timeinit="0.514211177826" timemat="0.193512201309" timefv="0.113816976547" timesv="0.00000000000" timerho="0.159860610962" timepot="1.05012726784" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="3" rms="0.557167794503729" rmslog10="-0.254013994677" deltae="1.92216918051349" deltaelog10="0.283791609623" chgdst="1.155463433235376E-002" chgdstlog10="-1.93724379401" fermidos="0.00000000000">
+        <energies totalEnergy="-2007.38110207" fermiEnergy="0.212717836774" sum-of-eigenvalues="-1150.55058298" electronic-kinetic="2020.48848007" core-electron-kinetic="0.00000000000" Coulomb="-3912.32291861" Coulomb-potential="-3020.12341221" nuclear-nuclear="-302.520198832" electron-nuclear="-4199.48202736" Hartree="589.679307574" Madelung="-2402.26121251" xc-potential="-150.915650839" exchange="-112.061034399" correlation="-3.48562912333"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1100760091E-05" valence="48.00000000" interstitial="7.268279352" muffin-tin-total="68.73172065">
+          <atom species="Ti" muffin-tin="18.85445772"/>
+          <atom species="Ti" muffin-tin="18.85445772"/>
+          <atom species="O" muffin-tin="7.755701300"/>
+          <atom species="O" muffin-tin="7.755701300"/>
+          <atom species="O" muffin-tin="7.755701300"/>
+          <atom species="O" muffin-tin="7.755701300"/>
+        </charges>
+        <timing itertime="1.24324107170" timetot="2.70372509956" timeinit="0.514211177826" timemat="0.289277315140" timefv="0.170608758926" timesv="0.00000000000" timerho="0.239559412003" timepot="1.49006843567" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="4" rms="0.120907844242472" rmslog10="-0.917545522128" deltae="11.1802619524808" deltaelog10="1.04845197915" chgdst="2.937673907477954E-002" chgdstlog10="-1.53199641414" fermidos="0.00000000000">
+        <energies totalEnergy="-1996.20084012" fermiEnergy="0.233918504168" sum-of-eigenvalues="-1146.42056405" electronic-kinetic="2028.01765013" core-electron-kinetic="0.00000000000" Coulomb="-3908.75285998" Coulomb-potential="-3023.63550754" nuclear-nuclear="-302.520198832" electron-nuclear="-4188.82981475" Hartree="582.597153604" Madelung="-2396.93510621" xc-potential="-150.802706633" exchange="-111.992190591" correlation="-3.47343967529"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1149324852E-05" valence="48.00000000" interstitial="7.118778309" muffin-tin-total="68.88122169">
+          <atom species="Ti" muffin-tin="18.41877716"/>
+          <atom species="Ti" muffin-tin="18.41877716"/>
+          <atom species="O" muffin-tin="8.010916843"/>
+          <atom species="O" muffin-tin="8.010916843"/>
+          <atom species="O" muffin-tin="8.010916843"/>
+          <atom species="O" muffin-tin="8.010916843"/>
+        </charges>
+        <timing itertime="1.27648496628" timetot="3.37950038910" timeinit="0.514211177826" timemat="0.386531114578" timefv="0.229187726974" timesv="0.00000000000" timerho="0.319284200668" timepot="1.93028616905" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="5" rms="5.631280041193663E-002" rmslog10="-1.24939287484" deltae="16.3658572124639" deltaelog10="1.21393875776" chgdst="3.697118434021465E-002" chgdstlog10="-1.43213663695" fermidos="0.00000000000">
+        <energies totalEnergy="-2012.56669733" fermiEnergy="0.196198487646" sum-of-eigenvalues="-1152.42544560" electronic-kinetic="2017.46289027" core-electron-kinetic="0.00000000000" Coulomb="-3914.31816940" Coulomb-potential="-3018.75381820" nuclear-nuclear="-302.520198832" electron-nuclear="-4204.84212293" Hartree="593.044152366" Madelung="-2404.94126030" xc-potential="-151.134517667" exchange="-112.224048760" correlation="-3.48736944044"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1089227819E-05" valence="48.00000000" interstitial="7.188486675" muffin-tin-total="68.81151333">
+          <atom species="Ti" muffin-tin="19.01123404"/>
+          <atom species="Ti" muffin-tin="19.01123404"/>
+          <atom species="O" muffin-tin="7.697261313"/>
+          <atom species="O" muffin-tin="7.697261313"/>
+          <atom species="O" muffin-tin="7.697261313"/>
+          <atom species="O" muffin-tin="7.697261313"/>
+        </charges>
+        <timing itertime="1.26675796509" timetot="4.05331683159" timeinit="0.514211177826" timemat="0.482181072235" timefv="0.285923719406" timesv="0.00000000000" timerho="0.398367643356" timepot="2.37263321877" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="6" rms="4.770036761094576E-003" rmslog10="-2.32147827398" deltae="6.44335516143383" deltaelog10="0.809112070567" chgdst="9.797162690753067E-003" chgdstlog10="-2.00889968004" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.12334217" fermiEnergy="0.213472908935" sum-of-eigenvalues="-1149.91336089" electronic-kinetic="2021.09014725" core-electron-kinetic="0.00000000000" Coulomb="-3911.69898414" Coulomb-potential="-3020.13051055" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.22706006" Hartree="589.048274756" Madelung="-2401.63372886" xc-potential="-150.872997583" exchange="-112.029753465" correlation="-3.48475180889"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1113587224E-05" valence="48.00000000" interstitial="7.292862626" muffin-tin-total="68.70713737">
+          <atom species="Ti" muffin-tin="18.83653758"/>
+          <atom species="Ti" muffin-tin="18.83653758"/>
+          <atom species="O" muffin-tin="7.758515555"/>
+          <atom species="O" muffin-tin="7.758515555"/>
+          <atom species="O" muffin-tin="7.758515555"/>
+          <atom species="O" muffin-tin="7.758515555"/>
+        </charges>
+        <timing itertime="1.25672507286" timetot="4.72841095924" timeinit="0.514211177826" timemat="0.577805995941" timefv="0.342401742935" timesv="0.00000000000" timerho="0.477517843246" timepot="2.81647419930" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="7" rms="3.560312224154315E-003" rmslog10="-2.44851191459" deltae="0.254243912624588" deltaelog10="-0.594749436616" chgdst="2.176830363982666E-003" chgdstlog10="-2.66217541334" fermidos="0.00000000000">
+        <energies totalEnergy="-2005.86909825" fermiEnergy="0.213427055719" sum-of-eigenvalues="-1149.94419452" electronic-kinetic="2021.40055476" core-electron-kinetic="0.00000000000" Coulomb="-3911.74100513" Coulomb-potential="-3020.45353982" nuclear-nuclear="-302.520198832" electron-nuclear="-4197.98807277" Hartree="588.767266475" Madelung="-2401.51423522" xc-potential="-150.891209454" exchange="-112.044800439" correlation="-3.48384744481"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112783973E-05" valence="48.00000000" interstitial="7.267552775" muffin-tin-total="68.73244722">
+          <atom species="Ti" muffin-tin="18.80886911"/>
+          <atom species="Ti" muffin-tin="18.80886911"/>
+          <atom species="O" muffin-tin="7.778677252"/>
+          <atom species="O" muffin-tin="7.778677252"/>
+          <atom species="O" muffin-tin="7.778677252"/>
+          <atom species="O" muffin-tin="7.778677252"/>
+        </charges>
+        <timing itertime="1.25563097000" timetot="5.40679788589" timeinit="0.514211177826" timemat="0.673246145248" timefv="0.398658752441" timesv="0.00000000000" timerho="0.557128429413" timepot="3.26355338097" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="8" rms="1.715128000233403E-004" rmslog10="-3.76570346296" deltae="0.274534442456797" deltaelog10="-0.561403162214" chgdst="9.517590913367343E-004" chgdstlog10="-3.02147296605" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.14363270" fermiEnergy="0.212932538532" sum-of-eigenvalues="-1150.01123203" electronic-kinetic="2021.18887469" core-electron-kinetic="0.00000000000" Coulomb="-3911.80313927" Coulomb-potential="-3020.30774668" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.25813419" Hartree="588.975193755" Madelung="-2401.64926593" xc-potential="-150.892360034" exchange="-112.045139332" correlation="-3.48422878549"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112273097E-05" valence="48.00000000" interstitial="7.273183646" muffin-tin-total="68.72681635">
+          <atom species="Ti" muffin-tin="18.82309460"/>
+          <atom species="Ti" muffin-tin="18.82309460"/>
+          <atom species="O" muffin-tin="7.770156787"/>
+          <atom species="O" muffin-tin="7.770156787"/>
+          <atom species="O" muffin-tin="7.770156787"/>
+          <atom species="O" muffin-tin="7.770156787"/>
+        </charges>
+        <timing itertime="1.26088190079" timetot="6.08926701546" timeinit="0.514211177826" timemat="0.771423816681" timefv="0.456136941910" timesv="0.00000000000" timerho="0.638730764389" timepot="3.70876431465" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="9" rms="1.002907290407253E-004" rmslog10="-3.99873921167" deltae="2.328255868360429E-002" deltaelog10="-1.63296929373" chgdst="6.134477988572540E-005" chgdstlog10="-4.21222238751" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.12035014" fermiEnergy="0.212986776659" sum-of-eigenvalues="-1150.00428426" electronic-kinetic="2021.20514743" core-electron-kinetic="0.00000000000" Coulomb="-3911.79645905" Coulomb-potential="-3020.31751993" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.23500051" Hartree="588.958740287" Madelung="-2401.63769909" xc-potential="-150.891911753" exchange="-112.044832874" correlation="-3.48420563760"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112323876E-05" valence="48.00000000" interstitial="7.273092012" muffin-tin-total="68.72690799">
+          <atom species="Ti" muffin-tin="18.82212566"/>
+          <atom species="Ti" muffin-tin="18.82212566"/>
+          <atom species="O" muffin-tin="7.770664169"/>
+          <atom species="O" muffin-tin="7.770664169"/>
+          <atom species="O" muffin-tin="7.770664169"/>
+          <atom species="O" muffin-tin="7.770664169"/>
+        </charges>
+        <timing itertime="1.25691294670" timetot="6.76565599442" timeinit="0.514211177826" timemat="0.867043733597" timefv="0.512441873550" timesv="0.00000000000" timerho="0.718001842499" timepot="4.15395736694" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="10" rms="7.976382716180520E-006" rmslog10="-5.09819401624" deltae="1.079783491468334E-002" deltaelog10="-1.96666331663" chgdst="2.045795097162481E-005" chgdstlog10="-4.68913786653" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13114797" fermiEnergy="0.212956443551" sum-of-eigenvalues="-1150.00817209" electronic-kinetic="2021.19838834" core-electron-kinetic="0.00000000000" Coulomb="-3911.80022596" Coulomb-potential="-3020.31428560" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24576865" Hartree="588.965741526" Madelung="-2401.64308316" xc-potential="-150.892274832" exchange="-112.045098238" correlation="-3.48421211595"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112297063E-05" valence="48.00000000" interstitial="7.272974002" muffin-tin-total="68.72702600">
+          <atom species="Ti" muffin-tin="18.82247213"/>
+          <atom species="Ti" muffin-tin="18.82247213"/>
+          <atom species="O" muffin-tin="7.770520434"/>
+          <atom species="O" muffin-tin="7.770520434"/>
+          <atom species="O" muffin-tin="7.770520434"/>
+          <atom species="O" muffin-tin="7.770520434"/>
+        </charges>
+        <timing itertime="1.25849699974" timetot="7.44201564789" timeinit="0.514211177826" timemat="0.962613821030" timefv="0.569098949432" timesv="0.00000000000" timerho="0.797157526016" timepot="4.59893417358" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="11" rms="6.589372726485247E-007" rmslog10="-6.18115592598" deltae="7.792043795689096E-004" deltaelog10="-3.10834861514" chgdst="1.826318644025698E-006" chgdstlog10="-5.73842344736" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13192718" fermiEnergy="0.212954831801" sum-of-eigenvalues="-1150.00843881" electronic-kinetic="2021.19792803" core-electron-kinetic="0.00000000000" Coulomb="-3911.80053026" Coulomb-potential="-3020.31407234" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24659051" Hartree="588.966259082" Madelung="-2401.64349409" xc-potential="-150.892294503" exchange="-112.045112235" correlation="-3.48421271798"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112293806E-05" valence="48.00000000" interstitial="7.272976470" muffin-tin-total="68.72702353">
+          <atom species="Ti" muffin-tin="18.82250082"/>
+          <atom species="Ti" muffin-tin="18.82250082"/>
+          <atom species="O" muffin-tin="7.770505475"/>
+          <atom species="O" muffin-tin="7.770505475"/>
+          <atom species="O" muffin-tin="7.770505475"/>
+          <atom species="O" muffin-tin="7.770505475"/>
+        </charges>
+        <timing itertime="1.25835299492" timetot="8.11963129044" timeinit="0.514211177826" timemat="1.05823636055" timefv="0.625530719757" timesv="0.00000000000" timerho="0.876354217529" timepot="5.04529881477" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="12" rms="1.280932415946413E-007" rmslog10="-6.89247378373" deltae="4.209022858958633E-005" deltaelog10="-4.37581871562" chgdst="2.324545342032047E-007" chgdstlog10="-6.63366197815" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13188509" fermiEnergy="0.212954932419" sum-of-eigenvalues="-1150.00842063" electronic-kinetic="2021.19794227" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050451" Coulomb-potential="-3020.31407118" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24654016" Hartree="588.966234490" Madelung="-2401.64346891" xc-potential="-150.892291720" exchange="-112.045110114" correlation="-3.48421273870"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294076E-05" valence="48.00000000" interstitial="7.272977853" muffin-tin-total="68.72702215">
+          <atom species="Ti" muffin-tin="18.82249990"/>
+          <atom species="Ti" muffin-tin="18.82249990"/>
+          <atom species="O" muffin-tin="7.770505585"/>
+          <atom species="O" muffin-tin="7.770505585"/>
+          <atom species="O" muffin-tin="7.770505585"/>
+          <atom species="O" muffin-tin="7.770505585"/>
+        </charges>
+        <timing itertime="1.26249504089" timetot="8.79873800278" timeinit="0.514211177826" timemat="1.15494513512" timefv="0.682322740555" timesv="0.00000000000" timerho="0.956475019455" timepot="5.49078392982" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="13" rms="4.197970641842182E-008" rmslog10="-7.37696060295" deltae="1.264398770217667E-005" deltaelog10="-4.89811593524" chgdst="4.152590276099066E-008" chgdstlog10="-7.38168091734" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13187244" fermiEnergy="0.212954955708" sum-of-eigenvalues="-1150.00841664" electronic-kinetic="2021.19795057" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050026" Coulomb-potential="-3020.31407563" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24652722" Hartree="588.966225799" Madelung="-2401.64346244" xc-potential="-150.892291588" exchange="-112.045110035" correlation="-3.48421272227"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294129E-05" valence="48.00000000" interstitial="7.272977623" muffin-tin-total="68.72702238">
+          <atom species="Ti" muffin-tin="18.82249940"/>
+          <atom species="Ti" muffin-tin="18.82249940"/>
+          <atom species="O" muffin-tin="7.770505894"/>
+          <atom species="O" muffin-tin="7.770505894"/>
+          <atom species="O" muffin-tin="7.770505894"/>
+          <atom species="O" muffin-tin="7.770505894"/>
+        </charges>
+        <timing itertime="1.26430296898" timetot="9.47534012794" timeinit="0.514211177826" timemat="1.25050377846" timefv="0.738785743713" timesv="0.00000000000" timerho="1.03600549698" timepot="5.93583393097" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="14" rms="4.534433342784903E-009" rmslog10="-8.34347697795" deltae="2.382486854912713E-006" deltaelog10="-5.62296948685" chgdst="1.034232848487289E-008" chgdstlog10="-7.98538167263" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13187483" fermiEnergy="0.212954951393" sum-of-eigenvalues="-1150.00841725" electronic-kinetic="2021.19794837" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050046" Coulomb-potential="-3020.31407406" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24652920" Hartree="588.966227568" Madelung="-2401.64346343" xc-potential="-150.892291555" exchange="-112.045110004" correlation="-3.48421272640"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294132E-05" valence="48.00000000" interstitial="7.272977700" muffin-tin-total="68.72702230">
+          <atom species="Ti" muffin-tin="18.82249955"/>
+          <atom species="Ti" muffin-tin="18.82249955"/>
+          <atom species="O" muffin-tin="7.770505801"/>
+          <atom species="O" muffin-tin="7.770505801"/>
+          <atom species="O" muffin-tin="7.770505801"/>
+          <atom species="O" muffin-tin="7.770505801"/>
+        </charges>
+        <timing itertime="1.26256012917" timetot="10.1513381004" timeinit="0.514211177826" timemat="1.34584069252" timefv="0.795416831970" timesv="0.00000000000" timerho="1.11522340775" timepot="6.38064599037" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="15" rms="1.004311423391679E-009" rmslog10="-8.99813159746" deltae="3.061038569285301E-007" deltaelog10="-6.51413119823" chgdst="8.934365967313430E-010" chgdstlog10="-9.04893626204" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13187513" fermiEnergy="0.212954950953" sum-of-eigenvalues="-1150.00841740" electronic-kinetic="2021.19794812" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050052" Coulomb-potential="-3020.31407396" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24652942" Hartree="588.966227728" Madelung="-2401.64346354" xc-potential="-150.892291554" exchange="-112.045110002" correlation="-3.48421272670"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294125E-05" valence="48.00000000" interstitial="7.272977705" muffin-tin-total="68.72702229">
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+        </charges>
+        <timing itertime="1.26448202133" timetot="10.8295407295" timeinit="0.514211177826" timemat="1.44119071960" timefv="0.851942539215" timesv="0.00000000000" timerho="1.19477534294" timepot="6.82742094994" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="16" rms="3.986920041064309E-009" rmslog10="-8.39936247416" deltae="5.660372153215576E-007" deltaelog10="-6.24715501426" chgdst="1.026354941528746E-009" chgdstlog10="-8.98870242237" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13187570" fermiEnergy="0.212954950638" sum-of-eigenvalues="-1150.00841746" electronic-kinetic="2021.19794823" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050116" Coulomb-potential="-3020.31407409" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24653057" Hartree="588.966228239" Madelung="-2401.64346412" xc-potential="-150.892291602" exchange="-112.045110039" correlation="-3.48421272689"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294107E-05" valence="48.00000000" interstitial="7.272977703" muffin-tin-total="68.72702230">
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="O" muffin-tin="7.770505794"/>
+          <atom species="O" muffin-tin="7.770505794"/>
+          <atom species="O" muffin-tin="7.770505794"/>
+          <atom species="O" muffin-tin="7.770505794"/>
+        </charges>
+        <timing itertime="1.26444005966" timetot="11.5059468746" timeinit="0.514211177826" timemat="1.53672671318" timefv="0.908622741699" timesv="0.00000000000" timerho="1.27430629730" timepot="7.27207994461" timefor="0.00000000000"/>
+      </iter>
+      <iter iteration="17" rms="4.115259084826726E-009" rmslog10="-8.38560281766" deltae="7.652715794392861E-009" deltaelog10="-8.11618441515" chgdst="1.851766446568209E-010" chgdstlog10="-9.73241378945" fermidos="0.00000000000">
+        <energies totalEnergy="-2006.13187569" fermiEnergy="0.212954950907" sum-of-eigenvalues="-1150.00841740" electronic-kinetic="2021.19794833" core-electron-kinetic="0.00000000000" Coulomb="-3911.80050125" Coulomb-potential="-3020.31407412" nuclear-nuclear="-302.520198832" electron-nuclear="-4198.24653071" Hartree="588.966228293" Madelung="-2401.64346419" xc-potential="-150.892291605" exchange="-112.045110042" correlation="-3.48421272695"/>
+        <charges totalcharge="76.00000000" core="28.00000000" core_leakage="0.1112294104E-05" valence="48.00000000" interstitial="7.272977706" muffin-tin-total="68.72702229">
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="Ti" muffin-tin="18.82249956"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+          <atom species="O" muffin-tin="7.770505793"/>
+        </charges>
+        <timing itertime="1.26700997353" timetot="12.1818068027" timeinit="0.514211177826" timemat="1.63220977783" timefv="0.965001821518" timesv="0.00000000000" timerho="1.35355114937" timepot="7.71683287621" timefor="0.00000000000"/>
+      </iter>
+      <structure>
+        <crystal unitCellVolume="430.8486446" BrillouinZoneVolume="0.5757247157" nktot="0" ngridk="1    1    2">
+          <basevect>8.763555397       0.000000000       0.000000000</basevect>
+          <basevect>0.000000000       8.763555397       0.000000000</basevect>
+          <basevect>0.000000000       0.000000000       5.610015465</basevect>
+          <reciprvect>0.7169676030       0.000000000       0.000000000</reciprvect>
+          <reciprvect>0.000000000      0.7169676030       0.000000000</reciprvect>
+          <reciprvect>0.000000000       0.000000000       1.119994293</reciprvect>
+        </crystal>
+        <species chemicalSymbol="Ti">
+          <atom x="0.00000000000" y="0.00000000000" z="0.00000000000"/>
+          <atom x="0.500000000000" y="0.500000000000" z="0.500000000000"/>
+        </species>
+        <species chemicalSymbol="O">
+          <atom x="0.305085361600" y="0.305085361600" z="0.00000000000"/>
+          <atom x="0.694914638400" y="0.694914638400" z="0.00000000000"/>
+          <atom x="0.194914638400" y="0.805085361600" z="0.500000000000"/>
+          <atom x="0.805085361600" y="0.194914638400" z="0.500000000000"/>
+        </species>
+      </structure>
+    </scl>
+  </groundstate>
+</info>

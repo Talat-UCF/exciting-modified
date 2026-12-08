@@ -1,0 +1,3194 @@
+<xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:ex="http://xml.exciting-code.org/inputschemaextentions.xsd"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xsi:schemaLocation="http://xml.exciting-code.org/inputschemaextentions.xsd    http://xml.exciting-code.org/inputschemaextentions.xsd">
+  <xs:include id="common" schemaLocation="common.xsd"/>
+  <xs:annotation>
+    <xs:appinfo>
+      <parent>/input</parent>
+      <root>xs</root>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element ex:importance="expert" ex:unit="" name="xs">
+    <xs:annotation>
+      <xs:documentation> If this element is present with valid configuration, 
+      then a time-dependent DFT (TDDFT) or a Bethe-Salpeter equation
+        (BSE) calculation is carried out.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:all>
+	<xs:element ex:importance="expert" ex:unit="" name="storeexcitons" minOccurs="0" maxOccurs="1">
+	  <xs:annotation>
+            <xs:documentation>When present this element allows to store the exciton components (BSE eigenvectors).
+	    The number of stored excitons starting from the lowest energy one is given by the attribute
+	    <attref>MaxNumberExcitons</attref>.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="useev" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if energy input is in eV. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="selectenergy" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if excitons within a specified energy interval shall be stored.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+	    <xs:attribute ex:importance="expert" ex:unit="" name="MinNumberExcitons" type="xs:integer"
+		    default="1">
+	      <xs:annotation>
+	        <xs:documentation>It represents the lower limit of the number of stored excitons.</xs:documentation>
+	      </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxNumberExcitons" type="xs:integer"
+		    default="10">
+	      <xs:annotation>
+	        <xs:documentation>It represents the upper limit of the number of stored excitons.</xs:documentation>
+	      </xs:annotation>
+            </xs:attribute>
+	    <xs:attribute ex:importance="expert" ex:unit="" name="MinEnergyExcitons" type="fortrandouble"
+		    default="0.0">
+	      <xs:annotation>
+	        <xs:documentation>Lower limit of the energy interval for the stored excitons.</xs:documentation>
+	      </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxEnergyExcitons" type="fortrandouble"
+		    default="100.0">
+	      <xs:annotation>
+	        <xs:documentation>Upper limit of the energy interval for the stored excitons.</xs:documentation>
+	      </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="experimental" ex:unit="" name="pwelements" maxOccurs="1" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Output planewave matrix elements.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:annotation>
+              <xs:documentation>Compute matrix elements of the planewave for given band combinations and write to binaray direct access file.</xs:documentation>
+            </xs:annotation>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="band_combinations" use="required">
+              <xs:annotation>
+                <xs:documentation>Choice of band combinations.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="all"/>
+                  <xs:enumeration value="occ_unocc"/>
+                  <xs:enumeration value="unocc_occ"/>
+                  <xs:enumeration value="unocc_unocc"/>
+                  <xs:enumeration value="occ_occ"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="writeexcitons" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation>When present this element allows to write the stored exciton components (BSE eigenvectors)
+            to ASCII files. The range of excitons must lie within the stored range given by the attributes in the
+            element storeexcitons.
+            </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="useev" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if energy input is in eV. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="abscutres" type="vect2d" default="0.0d0 1.0d10">
+              <xs:annotation>
+                <xs:documentation>
+                  Cutoff interval for exciton eigenvector writeout (resonant).
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="abscutares" type="vect2d" default="0.0d0 1.0d10">
+              <xs:annotation>
+                <xs:documentation>
+                  Cutoff interval for exciton eigenvector writeout (anit-resonant).
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="selectenergy" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if excitons within a specified energy interval shall written.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MinNumberExcitons" type="xs:integer" default="1">
+              <xs:annotation>
+                <xs:documentation>It represents the lower limit of the number of written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxNumberExcitons" type="xs:integer" default="10">
+              <xs:annotation>
+                <xs:documentation>It represents the upper limit of the number of written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MinEnergyExcitons" type="fortrandouble" default="0.0">
+              <xs:annotation>
+                <xs:documentation>Lower limit of the energy interval of the written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxEnergyExcitons" type="fortrandouble" default="100.0">
+              <xs:annotation>
+                <xs:documentation>Upper limit of the energy interval of the written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="writekpathweights" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation>
+              This element configures the interpolation of the excitonic weights onto a banstructure path
+              performend by the writekpathweights task.
+            </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="useev" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if energy input is in eV. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="printgridweights" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if the excitonic weights on the k-grid shall be printed to file. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="selectenergy" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if excitons within a specified energy interval shall be considered.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="intorder" type="xs:integer" default="2">
+              <xs:annotation>
+                <xs:documentation> Spline order for the interpolation of the excitonic weights (polynomial order + 1).
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MinNumberExcitons" type="xs:integer" default="1">
+              <xs:annotation>
+                <xs:documentation>It represents the lower limit of the number of written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxNumberExcitons" type="xs:integer" default="1">
+              <xs:annotation>
+                <xs:documentation>It represents the upper limit of the number of written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MinEnergyExcitons" type="fortrandouble" default="0.0">
+              <xs:annotation>
+                <xs:documentation>Lower limit of the energy interval of the written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="MaxEnergyExcitons" type="fortrandouble" default="100.0">
+              <xs:annotation>
+                <xs:documentation>Upper limit of the energy interval of the written excitons.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="excitonPlot" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation>Parameters for the electron-hole visualization.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+
+              <xs:element ex:importance="expert" ex:unit="" name="exciton" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>Electron-hole pair descriptor.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute ex:importance="essential" ex:unit="" name="lambda" type="xs:integer" default="1">
+                    <xs:annotation>
+                    <xs:documentation>
+                      The index of the stored exciton.
+                    </xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute ex:importance="essential" ex:unit="" name="fix" type="xs:string" default="hole">
+                    <xs:annotation>
+                    <xs:documentation>
+                      Fix position (in lattice coordinates) either of the "hole" or "electron".
+                    </xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element ex:importance="expert" ex:unit="" name="hole" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                <xs:documentation>
+                  For the exciton wavefunction visualization: Real space grid for the hole distribution.
+                </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                <xs:all>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot1d" minOccurs="0" maxOccurs="1"/>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot2d" minOccurs="0" maxOccurs="1"/>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot3d" minOccurs="0" maxOccurs="1"/>
+                </xs:all>
+                </xs:complexType>
+              </xs:element>
+
+              <xs:element ex:importance="expert" ex:unit="" name="electron" minOccurs="1" maxOccurs="1">
+                <xs:annotation>
+                <xs:documentation>
+                  For the exciton wavefunction visualization: Real space grid for the electron distribution.
+                </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                <xs:all>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot1d" minOccurs="0" maxOccurs="1"/>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot2d" minOccurs="0" maxOccurs="1"/>
+                  <xs:element ex:importance="expert" ex:unit="" ref="plot3d" minOccurs="0" maxOccurs="1"/>
+                </xs:all>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="epstol" type="fortrandouble" default="1.0d-4">
+              <xs:annotation>
+                <xs:documentation>Threshold value for selecting states which contribute to the exciton.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="realTimeTDDFT"
+          minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation> When present, this element triggers a real-time
+              TDDFT calculation.
+            </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:all>
+
+          <xs:element ex:importance="expert" ex:unit="" name="predictorCorrector" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation> When present, this element triggers the
+                predictor-corrector scheme (self-consistency in the propagation
+                of the wavefunctions).
+              </xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:attribute ex:importance="expert" ex:unit="" name="maxIterations" type="xs:integer"
+                default="10">
+                <xs:annotation>
+                  <xs:documentation> The maximum number of iteractions
+                    spent in the predictor-corrector scheme.
+                  </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+              <xs:attribute ex:importance="expert" ex:unit="" name="tol" type="fortrandouble"
+                default="1d-5">
+                <xs:annotation>
+                  <xs:documentation> The required precision.
+                  </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+            </xs:complexType>
+          </xs:element>
+
+          <xs:element ex:importance="expert" ex:unit="" name="screenshots" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation> 
+                'Screenshots' of the time evolution: these can be 
+                <list>
+                  <li>eigenvalues (see <elementref>eigenvalues</elementref>); </li>
+                  <li>projection coefficients (see <elementref>projectionCoefficients</elementref>);</li>
+                  <li>occupations (see <elementref>occupations</elementref>);</li>
+                  <li>charge density (see <elementref>deltadensityplot</elementref>).</li>
+                </list>
+              </xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:all>
+                <xs:element ex:importance="expert" ex:unit="" name="eigenvalues" minOccurs="0" maxOccurs="1">
+                  <xs:annotation>
+                    <xs:documentation> 
+                      When present, print out all the eigenvalues of the 
+                      hamiltonian to the file <pre>EIGVAL_*.OUT</pre>, where 
+                      <pre>*</pre> is the step counter when the screenshot is 
+                      carried out.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="nEigenvalues" type="xs:integer"
+                      default="-1">
+                      <xs:annotation>
+                        <xs:documentation> Number of eigenvalues to be printed out
+                          for each <bf>k</bf>-point. When <pre>nEigenvalues</pre> is
+                          <inlinemath>\le 0</inlinemath>, all eigenvalues are 
+                          printed out.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="tolerance" 
+                      type="fortrandouble" default="1.0d-14">
+                      <xs:annotation>
+                        <xs:documentation> LAPACK tolerance used to find eigenvalues.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+
+                <xs:element ex:importance="expert" ex:unit="" name="projectionCoefficients" 
+                  minOccurs="0" maxOccurs="1">
+                  <xs:annotation>
+                    <xs:documentation> 
+                      When present, project Kohn-Sham wavefunctions at time 
+                      <inlinemath>t</inlinemath> onto the groundstate wavefunctions.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="printAbsoluteValue" 
+                      type="xs:boolean" default="true">
+                      <xs:annotation>
+                        <xs:documentation> If <pre>true</pre>, print the absolute value 
+                        of the projection coefficients. Otherwise, the full complex 
+                        number is printed.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="format"
+                      type="xs:string" default="F10.5">
+                      <xs:annotation>
+                        <xs:documentation> 
+                          Fortran format used to print the projection coefficients.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>  
+
+                <xs:element ex:importance="expert" ex:unit="" name="occupations" 
+                  minOccurs="0" maxOccurs="1">
+                  <xs:annotation>
+                    <xs:documentation> 
+                      When present, print out the occupations of each KS level at
+                      time <inlinemath>t</inlinemath>. The occupation are evaluated 
+                      by summing up the projections of the KS wavefunctions at time 
+                      <inlinemath>t</inlinemath> onto the wavefunctions at time
+                      <inlinemath>t=0</inlinemath>.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="format"
+                      type="xs:string" default="F10.5">
+                      <xs:annotation>
+                        <xs:documentation> 
+                          Fortran format used to print the occupation numbers.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="textFormat"
+                      type="xs:boolean" default="true">
+                      <xs:annotation>
+                        <xs:documentation> 
+                          If <pre>true</pre>, print an output in text format: 
+                          <pre>OCCSV_TXT_i.OUT</pre>, where <pre>i</pre> is an integer 
+                          that encapsulates the number of time steps for the current output.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="binaryFormat"
+                      type="xs:boolean" default="true">
+                      <xs:annotation>
+                        <xs:documentation> 
+                          If <pre>true</pre>, print an output in binary format:
+                          <pre>OCCSV_i.OUT</pre>; see <attref>textFormat</attref> 
+                          for the meaning of <pre>i</pre>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+
+                <xs:element ex:importance="expert" ex:unit="" name="deltadensityplot" minOccurs="0" maxOccurs="1">
+                 <xs:annotation>
+                  <xs:documentation> Store changes in the valence charge density in 
+                   <pre>DELTARHO3D_[iteration_number].xsf</pre>. 
+                   The initial total charge density is saved in <pre>RHO3D_0.xsf</pre>. 
+                   Note that the output file format here differs from the one used in 
+                   the <elementref>chargedensityplot</elementref> subelement of the
+                   <elementref>properties</elementref> element (i.e., <pre>.xsf</pre>
+                   versus <pre>.xml</pre>).
+                  </xs:documentation>
+                 </xs:annotation>
+                 <xs:complexType>
+                  <xs:all>
+                   <xs:element ex:importance="expert" ex:unit="" ref="plot3d" minOccurs="0" maxOccurs="1"/>
+                  </xs:all>
+                 </xs:complexType>
+               </xs:element>        
+              </xs:all>    
+              
+              <xs:attribute ex:importance="expert" ex:unit="" name="niter" type="xs:integer"
+                default="100">
+                <xs:annotation>
+                  <xs:documentation> Output a 'screenshot' every 
+                  <pre>niter</pre> steps.
+                  </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+
+            </xs:complexType>
+          </xs:element>
+
+
+          <xs:element ex:importance="expert" ex:unit="" name="laser" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation> This element sets up the properties of the
+                external field to applied to the sample.
+              </xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element ex:importance="expert" ex:unit="" name="kick" minOccurs="0" maxOccurs="unbounded">
+                  <xs:annotation>
+                    <xs:documentation> Specifies a delta kick.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="t0" type="fortrandouble"
+                      default="4d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the time when an impulsive laser pulse is applied.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="width" type="fortrandouble"
+                      default="4d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the width of the impulsive excitation. When not set to zero,
+                          this allows to broaden the delta function.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="amplitude" type="fortrandouble"
+                      default="0.04d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the "amplitude" <inlinemath>E_0</inlinemath> of the impulsive excitation
+                        <inlinemath>E_0\delta(t-t_0)</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="direction" default="z">
+                      <xs:annotation>
+                        <xs:documentation>The direction of the electric field of the laser pulse.</xs:documentation>
+                      </xs:annotation>
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="x"/>
+                          <xs:enumeration value="y"/>
+                          <xs:enumeration value="z"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+
+                <xs:element ex:importance="expert" ex:unit="" name="trapCos" minOccurs="0" maxOccurs="unbounded">
+                  <xs:annotation>
+                    <xs:documentation> Specifies a pulse given by
+                      <inlinemath>E=E_0\cos(\omega t + \phi)f(t)</inlinemath>, where
+                      <inlinemath>E_0</inlinemath> is the amplitude,
+                      <inlinemath>\omega</inlinemath> is the angular frequency,
+                      <inlinemath>\phi</inlinemath> is the phase, and
+                      <inlinemath>f(t)</inlinemath> is an envelope function of a trapezoidal kind. This function
+                      is zero up to the time <inlinemath>t_0</inlinemath>, then it rises linearly
+                      to one during a time equal to "rise time",
+                      it remains equal to one during a time equal to "width",
+                      after that, it takes the same "rise time" to fall to zero again.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="amplitude" type="fortrandouble"
+                      default="0.04d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the amplitude <inlinemath>E_0</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="omega" type="fortrandouble"
+                      default="1d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the angular frequency <inlinemath>\omega</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="rad" name="phase" type="fortrandouble"
+                      default="0d0">
+                      <xs:annotation>
+                        <xs:documentation> Phase <inlinemath>\phi</inlinemath> of the laser.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="t0" type="fortrandouble"
+                      default="4d0">
+                      <xs:annotation>
+                        <xs:documentation> Time <inlinemath>t_0</inlinemath> when
+                        the envelope starts to rise to one.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="riseTime" type="fortrandouble"
+                      default="1d0">
+                      <xs:annotation>
+                        <xs:documentation> Rise time of the trapezoidal envelope.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="width" type="fortrandouble"
+                      default="4d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the width of the trapezoid. During this time duration,
+                           envelope trapezoidal function remains equal to 1.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="direction" default="z">
+                      <xs:annotation>
+                        <xs:documentation>The direction of the electric field of the laser pulse.</xs:documentation>
+                      </xs:annotation>
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="x"/>
+                          <xs:enumeration value="y"/>
+                          <xs:enumeration value="z"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+
+                <xs:element ex:importance="expert" ex:unit="" name="sinSq" minOccurs="0" maxOccurs="unbounded">
+                  <xs:annotation>
+                    <xs:documentation> Specifies a pulse which vector potential is given by
+                      <inlinemath>A=A_0\cos(\omega t + \phi)f(t)</inlinemath>, where
+                      <inlinemath>A_0</inlinemath> is the amplitude,
+                      <inlinemath>\omega</inlinemath> is the angular frequency,
+                      <inlinemath>\phi</inlinemath> is the phase, and
+                      <inlinemath>f(t)</inlinemath> is an envelope function of a sin squared type.
+                      This function is zero up to the time <inlinemath>t_0</inlinemath>,
+                      then it assumes the shape of <inlinemath>\sin^2(\pi (t-t_0)/T_{\rm pulse})</inlinemath>
+                      up to a time equal to <inlinemath>t_0+T_{\rm pulse}</inlinemath>,
+                      after which, it becomes zero again.
+                    </xs:documentation>
+                  </xs:annotation>
+                  <xs:complexType>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="amplitude" type="fortrandouble"
+                      default="1.37d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the amplitude <inlinemath>A_0</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="omega" type="fortrandouble"
+                      default="1d0">
+                      <xs:annotation>
+                        <xs:documentation> Sets the angular frequency <inlinemath>\omega</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="rad" name="phase" type="fortrandouble"
+                      default="0d0">
+                      <xs:annotation>
+                        <xs:documentation> Phase <inlinemath>\phi</inlinemath> of the laser.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="t0" type="fortrandouble"
+                      default="4d0">
+                      <xs:annotation>
+                        <xs:documentation> Time <inlinemath>t_0</inlinemath> when
+                        the envelope starts to assume the sin squared shape.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="atomic units" name="pulseLength" type="fortrandouble"
+                      default="250d0">
+                      <xs:annotation>
+                        <xs:documentation> The length of the pulse <inlinemath>T_{\rm pulse}</inlinemath>.
+                        </xs:documentation>
+                      </xs:annotation>
+                    </xs:attribute>
+                    <xs:attribute ex:importance="expert" ex:unit="" name="direction" default="z">
+                      <xs:annotation>
+                        <xs:documentation>The direction of the electric field of the laser pulse.</xs:documentation>
+                      </xs:annotation>
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="x"/>
+                          <xs:enumeration value="y"/>
+                          <xs:enumeration value="z"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:attribute>
+                  </xs:complexType>
+                </xs:element>
+
+              </xs:sequence>
+              <xs:attribute ex:importance="expert" ex:unit="" name="fieldType" default="total">
+                <xs:annotation>
+                  <xs:documentation>This string forces to consider the laser field as
+                    the "total" or as the "external" field. The geometry of the sample
+                    with respect to the incident field is determinant in this case: for
+                    longitudinal geometry, use "external", for transversal, "total".
+                    If you do not know which one to use, we recommend to employ the default one.
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="total"/>
+                    <xs:enumeration value="external"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:attribute>
+
+            </xs:complexType>
+          </xs:element>
+          
+          <xs:element ex:importance="expert" ex:unit="" name="pmat" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation> 
+                This element defines some details needed in the evaluation of
+                the momentum matrix.
+              </xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:attribute ex:importance="expert" ex:unit="" name="readFromFile"
+                type="xs:boolean"  default="false">
+                <xs:annotation>
+                  <xs:documentation> By setting it to <pre>"true"</pre>,
+                    the momentum matrix elements are read from <pre>PMATBASIS.OUT</pre>
+                    (a previous calculation must have been done with the same
+                    relevant parameter for the basis, like <pre>rgkmax</pre>, 
+                    <pre>k-grid</pre>, LOs, etc.).
+		              </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+              <xs:attribute ex:importance="expert" ex:unit="" name="writeToFile"
+                type="xs:boolean"  default="false">
+                <xs:annotation>
+                  <xs:documentation> By setting it to <pre>"true"</pre>,
+                    the momentum matrix elements are written to <pre>PMATBASIS.OUT</pre>.
+                    This option is ignored when <attref>readFromFile</attref> is 
+                    <pre>"true"</pre>.
+		              </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+              <xs:attribute ex:importance="expert" ex:unit="" name="forceHermitian"
+                type="xs:boolean"  default="true">
+                <xs:annotation>
+                  <xs:documentation> When <pre>"true"</pre>,
+                    the <inlinemath>x</inlinemath>, <inlinemath>y</inlinemath> and
+                    <inlinemath>z</inlinemath> components of the momentum matrix
+                    are forced to be Hermitian. This may be useful to avoid numerical
+                    noise.
+                  </xs:documentation>
+                </xs:annotation>
+              </xs:attribute>
+            </xs:complexType>
+          </xs:element>
+
+        </xs:all>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="calcNonlocalCurrentDensity" type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> When set to <pre>"true"</pre> the nonlocal current 
+                is calculated using RT-TDDFT with Hybrid functionals. 
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="calculateTotalEnergy" type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> The total energy is calculated at each
+                  time-step and outputed in the file <pre>TOTENERGY_RTTDDFT.OUT</pre>
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="calculateNExcitedElectrons"
+              type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> Calculates the number of
+                  excited electrons (per unit cell) at each time-step.
+                  Output: <pre>N_EXCITATIONS.OUT</pre>
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="restartExtension" type="xs:string" default="">
+              <xs:annotation>
+                <xs:documentation> 
+                  When restarting a calculation, append the specified string 
+                  (as extension) to the following files: <pre>CURRENT.OUT</pre>, 
+                  <pre>POLARIZATION_RTTDDFT.OUT</pre>, <pre>VECTOR_POTENTIAL.OUT</pre>, 
+                  <pre>ELECTRIC_FIELD.OUT</pre>, <pre>N_EXCITATIONS.OUT</pre>, and 
+                  <pre>TOTENERGY_RTTDDFT.OUT</pre>. Instead of reading from the default 
+                  file name <pre>fname.OUT</pre>, the program will read from 
+                  <pre>fname.OUTstring</pre>, where <pre>string</pre> corresponds 
+                  to the value assigned to <attref>restartExtension</attref>.
+                  This functionality is primarily designed for testing purposes.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit=""
+              name="printTimingGeneral" type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> Prints general information about times
+                  required to evaluate some quantities.
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit=""
+              name="printTimingDetailed" type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> Prints detailed information about times
+                  required to evaluate some quantities.
+                  Only makes sense if <attref>printTimingGeneral</attref>=<pre>"true"</pre>.
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="normalizeWF"
+              type="xs:boolean" default="true">
+              <xs:annotation>
+                <xs:documentation> Normalizes the wavefunctions at each time step 
+                  after applying the time-evolution operator.
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="numberOfFrozenStates"
+              type="xs:integer" default="0">
+              <xs:annotation>
+                <xs:documentation> <pre>numberOfFrozenStates</pre> of the lowest-lying 
+                states will remain in the ground state and not evolve in time. 
+                This number is the same for each <bf>k</bf>-point.
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="subtractJ0"
+              type="xs:boolean" default="false">
+              <xs:annotation>
+                <xs:documentation> Subtracts a residual current. This term
+                  ideally should be zero, actually
+                  it tends to zero when the number of <bf>k</bf>-points is increased.
+                  Subtracting <inlinemath>J_0</inlinemath> might help to eliminate
+                  numerical inaccuracies for not-so-dense <bf>k</bf>-grids.
+		            </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="propagator" default="SE">
+              <xs:annotation>
+                <xs:documentation>The method employed to propagate the WFs. Possible
+                  choices are: 
+                  <list>
+                    <li> SE (simple exponential);</li>
+                    <li> EMR (exponential at midpoint rule);</li>
+                    <li> AETRS (approximate enforced time-reversal symmetry);</li>
+                    <li> CFM4 (Commutator-Free Magnus expansion of 4th order);</li>
+                    <li> EH (exponential using a basis of the hamiltonian-eigenvectors);</li>
+                    <li> EHM (same as before, but uses the hamiltonian at the midpoint);</li>
+                    <li> RK4 (Runge-Kutta of 4th order).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="SE"/>
+                  <xs:enumeration value="EMR"/>
+                  <xs:enumeration value="AETRS"/>
+                  <xs:enumeration value="CFM4"/>
+                  <xs:enumeration value="EH"/>
+                  <xs:enumeration value="EHM"/>
+                  <xs:enumeration value="RK4"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="do" default="fromscratch">
+              <xs:annotation>
+                <xs:documentation>Define if the calculation starts from scratch (<pre>do="fromscratch"</pre>),
+                or if it continues a previous calculation (<pre>do="fromfile"</pre>).</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="fromscratch"/>
+                  <xs:enumeration value="fromfile"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="restartFilesFormat" default="binary">
+              <xs:annotation>
+                <xs:documentation>Define the format used for output or restart (checkpoint) files. 
+                When setting (<pre>do="fromfile"</pre>), please ensure that the format matches 
+                that of the previous calculation. Although current support for 
+                <pre>HDF5</pre> is in a late beta stage, it is expected to become the 
+                preferred format in future releases.
+                <b>N.B.:</b> Output files in plain text format (<it>e.g.</it>, <pre>CURRENT.OUT</pre>)
+                are not affected by this setting.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="binary"/>
+                  <xs:enumeration value="hdf5"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="TaylorOrder" type="xs:integer"
+              default="4">
+              <xs:annotation>
+                <xs:documentation> The order employed in the Taylor expansion of the propagator (when it is used).
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nEigenvectorsEH" type="xs:integer"
+              default="-1">
+              <xs:annotation>
+                <xs:documentation> Number of eigenvectors used as auxiliary basis by the propagators: 
+                <pre>EH</pre> and <pre>EHM</pre>. If a different propagator is employed, this attribute is disregarded. 
+                A negative number is interpreted as: all occupied states + <attref parent="xs">nempty</attref>.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="atomic units" name="timeStep" type="fortrandouble"
+              default="0d1">
+              <xs:annotation>
+                <xs:documentation> Sets the time step of the time evolution.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="atomic units" name="endTime" type="fortrandouble"
+              default="100d0">
+              <xs:annotation>
+                <xs:documentation> Sets the end time, when the evolution stops.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="atomic units" name="saveState"
+              type="xs:boolean" default="true">
+              <xs:annotation>
+                <xs:documentation> If <pre>"true"</pre>, print out a restart file every 
+                  <attref>printAfterIterations</attref> steps.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="printAfterIterations"
+              type="xs:integer" default="50"> 
+              <xs:annotation>
+                <xs:documentation> Determine how frequently data
+                  are printed to file. Information regarding the fields (<pre>POLARIZATION_RTTDDFT.OUT</pre>, <pre>VECTOR_POTENTIAL.OUT</pre>, etc.)
+                  is accumulated and then printed at once. If <attref>saveState</attref> is <pre>"true"</pre>, 
+                  a restart file is also printed out every 
+                  <attref>printAfterIterations</attref> steps.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="vectorPotentialSolver" default="euler">
+              <xs:annotation>
+                <xs:documentation>The method employed to solve the differential equation
+                  needed to get the vector potential from current density. Possible choices are: 
+                  <list>
+                    <li> euler;</li>
+                    <li> improvedeuler (using the Leapfrog integration method);</li>
+                    <li> midpoint (implicit midpoint method);</li>
+                    <li> rk4 (Runge-Kutta of 4th order).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="euler"/>
+                  <xs:enumeration value="improvedeuler"/>
+                  <xs:enumeration value="midpoint"/>
+                  <xs:enumeration value="rk4"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="eeInteraction" default="aDFT">
+              <xs:annotation>
+                <xs:documentation> Approximation used for the time-dependent interelectronic interaction. 
+                  Possible choices are:
+                  <list>
+                    <li> aDFT (adiabatic density functional theory);</li>
+                    <li> IPA (independent particles approximation): time-dependent Hamiltonian 
+                      <inlinemath>H(t) = H(t = 0) + V_{\rm ext}(t)</inlinemath>, where 
+                      <inlinemath>V_{\rm ext}(t)</inlinemath> describes only the interaction with external fields;</li>
+                    <li> tdH (time-dependent Hartree approximation): 
+                      <inlinemath>V_{\rm ext}(t)</inlinemath> also includes the time-dependent change in 
+                      Hartree potential. In the linear response limit, it corresponds to the random phase approximation (RPA).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="aDFT"/>
+                  <xs:enumeration value="IPA"/>
+                  <xs:enumeration value="tdH"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="basis" default="LAPWlo">
+              <xs:annotation>
+                <xs:documentation> Basis set used for expansion of the time-dependent Kohn-Sham 
+                  orbitals. Possible choices are:
+                  <list>
+                    <li>LAPWlo: global <pre>exciting</pre> basis;</li>
+                    <li>unperturbedKS: basis defined by the ground-state Kohn-Sham eigenfunctions (its size is 
+                    controlled by <attref parent="xs">nempty</attref> inside <elementref>xs</elementref>).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="LAPWlo"/>
+                  <xs:enumeration value="unperturbedKS"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="fieldCoupling" default="velocityGauge">
+              <xs:annotation>
+                <xs:documentation> The potential <inlinemath>V_{\rm ext}(t)</inlinemath> employed for
+                  description of the coupling with the external field. Possible choices are:
+                  <list>
+                    <li>minimal coupling in velocity gauge: <inlinemath>V_{\rm ext}(t) = \frac{\mathbf{p} \cdot \mathbf{A}(t)}{c} + 
+                    \frac{\mathbf{A}^2(t)}{2c^2} </inlinemath>;</li>
+                    <li><inlinemath>V_{\rm ext}(t) </inlinemath> is constructed using the dynamical Berry 
+                    phase approach (see [Phys. Rev. B 69, 085106 (2004)], [Phys. Rev. B 88, 235113 (2013)]).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="velocityGauge"/>
+                  <xs:enumeration value="berryPhase"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="tddft" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="ahc" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> By setting it to <pre>"true"</pre>, the anomalous Hall conductivity (AHC)
+                  term is included in the calculation of the dielectric tensor [see PRB 86, 125139 (2012)].
+		  In this case, the MOKE.OUT output file is generated, containing the MOKE spectrum.
+		  This attribute only has effect when local field effects are neglected (gqmax=0) and q=0.
+		</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" ref="intraband" default="false">
+              <xs:annotation>
+                <xs:documentation> By setting it to <pre>"true"</pre>, the intraband
+                  contribution is included in the calculation for the finite q.
+		</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="drude" type="vect2d" default="0.0d0 0.0d0">
+              <xs:annotation>
+                  <xs:documentation>
+		    Parameters defining semiclassical Drude approximation to intraband term. The first
+		    value determines the plasma frequency <inlinemath>\omega_p</inlinemath> and the second the inverse relaxation time
+		    <inlinemath>\omega_{\tau}</inlinemath>:<inlinemath>\chi_0^D=\frac{1}{\omega}\frac{\omega_p^2}{\omega+i\omega_{\tau}}</inlinemath>
+                  </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="torddf" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if to consider the time-ordered version
+                  of the dielectric function. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="tordfxc" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if to consider the time-ordered version
+                  of xc kernel (MBPT derived kernels only). </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="aresdf" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if to consider the anti-resonant part
+                  for the dielectric function. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="aresfxc" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if to consider the anti-resonant part
+                  for the MBPT derived xc-kernels. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="Hartree" name="fxcbsesplit"
+              type="fortrandouble" default="1.0d-5">
+              <xs:annotation>
+                <xs:documentation>Split parameter for degeneracy in energy differences of MBPT
+                  derived xc kernels. See A. Marini, Phys. Rev. Lett., 91, (2003)
+                  256402.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="acont" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>Set to <pre>"true"</pre> if analytic continuation from the
+                  imaginary axis to the real axis is to be performed.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nwacont" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation>Number of energy intervals (on imaginary axis) for analytic
+                  continuation.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="lindhard" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if Lindhard-like function is to be
+                  calculated. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="kerndiag" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> if only diagonal part of xc-kernel is to
+                  be used. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="lmaxalda" type="xs:integer"
+              default="3">
+              <xs:annotation>
+                <xs:documentation>Angular momentum cutoff for Rayleigh expansion of exponential
+                  factor for ALDA-kernel.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="alphalrc" type="fortrandouble"
+              default="0.0d0">
+              <xs:annotation>
+                <xs:documentation><inlinemath>\alpha</inlinemath>-parameter for the static long
+                  range contribution (LRC) model xc kernel.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="alphalrcdyn" type="fortrandouble"
+              default="0.0d0">
+              <xs:annotation>
+                <xs:documentation><inlinemath>\alpha</inlinemath>-parameter for the dynamical long
+                  range contribution (LRC) model xc kernel.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="betalrcdyn" type="fortrandouble"
+              fixed="0.0d0">
+              <xs:annotation>
+                <xs:documentation><inlinemath>\beta</inlinemath>-parameter for the dynamical long
+                  range contribution (LRC) model xc kernel.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="mdfqtype" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation> Treatment of macroscopic dielectric function for <inlinemath>{\bf
+                    Q}</inlinemath>-point outside of Brillouin zone. A value of 0 uses the full
+                    <inlinemath>{\bf Q}</inlinemath> and the <inlinemath>({\bf 0},{\bf
+                    0})</inlinemath> component of the microscopic dielectric matrix is used. A
+                  value of 1 invokes a decomposition <inlinemath>{\bf Q}={\bf q}+{\bf G}_{\bf
+                    q}</inlinemath> and the <inlinemath>({\bf Q}_{\bf q},{\bf Q}_{\bf
+                    q})</inlinemath> component of the microscopic dielectric matrix is used.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="fxctype" default="RPA">
+              <xs:annotation>
+                <xs:documentation>Defines which xc kernel is to be used. Examples on the use of the
+		different kernels can be found online on the Tutorial "TDDFT Calculations with Different Kernels"
+		on www.exciting-code.org.
+		In the options indicated below, if the suffix <pre>"_NLF"</pre> is present, then
+		local-field effects are neglected (scalar kernel). Otherwise the kernel
+		is a matrix of the size of the number of <inlinemath>\mathbf{G}</inlinemath>-vectors,
+		whose diagonal elements are all equal. The available kernels <inlinemath>f_{xc}</inlinemath> are:
+		<list>
+		  <li><pre>"RPA"</pre> -
+		  Random-phase approximation kernel. <inlinemath>f_{xc}=0</inlinemath>
+		  </li>
+		  <li><pre>"LRCstatic[_NLF]"</pre> -
+		  Long-range correction kernel.
+		  <displaymath>
+		    f_{xc}=-\frac{\alpha}{\mathbf{q}^2}.
+		  </displaymath>
+		  See S. Botti et al., Phys. Rev. B 69, 155112 (2004)
+		  </li>
+		  <li><pre>"LRCdyn[_NLF]"</pre> -
+		  Dynamical long-range correction kernel.
+		  <displaymath>
+		    f_{xc}=-\frac{\alpha+\beta \omega^2}{\mathbf{q}^2}
+		  </displaymath>
+		  with <inlinemath>\alpha</inlinemath> given by the value of <attref>alphalrcdyn</attref>
+		  and <inlinemath>\beta</inlinemath> given by the value of <attref>betalrcdyn</attref>.
+		  See S. Botti et al., Phys. Rev. B 72, 125203 (2005)
+		  </li>
+		  <li><pre>"ALDA"</pre> -
+		  Adiabatic LDA kernel.
+		  <displaymath>
+		    f_{xc}(\mathbf{r},\mathbf{r}',t-t')=\frac{\delta V_{xc}(\mathbf{r})}{\delta n(\mathbf{r}')}\delta(t-t').
+		  </displaymath>
+		  In this implementation, <inlinemath>V_{xc}(\mathbf{r})</inlinemath> is the spin-unpolarised
+		  exchange-correlation potential corresponding to the Perdew-Wang parameterisation
+		  of Ceperley-Alder's Monte-Carlo data (see Phys. Rev. B 45, 13244 (1992) and Phys. Rev. Lett. 45, 566 (1980)).
+		  </li>
+		  <li><pre>"MB1[_NLF]"</pre> -
+		  BSE derived xc kernel. See L. Reining et al., Phys. Rev. Lett. 88, 066404 (2002)
+		  and A. Marini et al., Phys. Rev. Lett. 91, 256402 (2003).
+		  </li>
+		  <li><pre>"BO"</pre> -
+		  Bootstrap kernel.
+		  <displaymath>
+		    f_{xc}=\frac{\varepsilon^{-1}(\omega=0)}{\chi_{00}(\omega=0)}.
+		  </displaymath>
+		  See S. Sharma et al., Phys. Rev. Lett. 107, 186401 (2011).
+		  </li>
+		  <li><pre>"BO_SCALAR"</pre> -
+		  Scalar version of the bootstrap kernel. <inlinemath>
+		    f_{xc}=\left[\varepsilon_M(\omega=0)\chi_{00}(\omega=0)\right]^{-1}
+		  </inlinemath>. See S. Sharma et al., Phys. Rev. Lett. 107, 186401 (2011).
+		  </li>
+		  <li><pre>"RBO"</pre> -
+		  RPA bootstrap kernel. <inlinemath>
+		    f_{xc}=\left[\varepsilon^{RPA}_M(\omega=0)\overline{\chi}_{00}^{RPA}(\omega=0)\right]^{-1}
+		  </inlinemath>. See S. Rigamonti et al., Phys. Rev. Lett. 114, 146402 (2015).
+		  </li>
+		</list>
+		</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="RPA">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>0</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="LRCstatic_NLF">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>1</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="LRCstatic">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>2</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="LRCdyn_NLF">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>3</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="LRCdyn">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>4</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="ALDA">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>5</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="MB1_NLF">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>7</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="MB1">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>8</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="BO">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>9</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="BO_SCALAR">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>10</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="RBO">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>11</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="do" default="fromscratch">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nonreplace</oldname>
+                </xs:appinfo>
+                <xs:documentation> Decides if the TDDFT calculation is to be resumed starting from a
+                  new xc kernel or is to be skipped. </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="fromscratch"/>
+                  <xs:enumeration value="fromkernel"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:element ex:importance="expert" ex:unit="" name="screening" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="do" default="fromscratch">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nonreplace</oldname>
+                </xs:appinfo>
+                <xs:documentation> Decides if the calculation of the screening is done from scratch
+                  or is to be skipped.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="fromscratch"/>
+                  <xs:enumeration value="skip"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="intraband" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"false"</pre> to not use transition between states at same n but different k.
+                  Note: If the unit cell used in the calculation is not primitive, the n index does not corresponds to then
+                  physical band index due to the umklapp process at the cell boundaries.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="dryrun" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> for only calculating the number <inlinemath>{\mathbf q}</inlinemath> 
+                points for choosing an appropriate parallelisation setup.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="experimental" ex:unit="" name="ngridq_interpolation" type="integertriple"
+              default="0 0 0">
+              <xs:annotation>
+                <xs:documentation><inlinemath>Coarse {\mathbf q}</inlinemath>-point from which to interpolate the dielectric matrix. Should only be used if <pre>interpolate="true".</pre> </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+             <xs:attribute ex:importance="experimental" ex:unit="" name="nqpt_unique" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation>Number of q-vectors for which the dielectric matrix is to be interpolated. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="tr" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <attref>tr</attref> is <pre>"true"</pre> if the time reversal symmetry is used to equate the
+                  anit-resonant with the resonant part of Chi0 in the case of static screening without broadening.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+             <xs:attribute ex:importance="expert" ex:unit="" name="qpointsgamma" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  Is <pre>"true"</pre> if the dielectric matrix is only to be computed on the 
+                  q-vectors relevant in a dense k-grid.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nosym" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nosymscr</oldname>
+                </xs:appinfo>
+                <xs:documentation>
+                  <attref>nosym</attref> is <pre>"true"</pre> if no symmetry information should be used
+                  for screening. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="ngridk" type="integertriple"
+              default="0 0 0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>ngridkscr</oldname>
+                </xs:appinfo>
+                <xs:documentation><inlinemath>{\mathbf k}</inlinemath>-point grid sizes for screening.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="reducek" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>reducekscr</oldname>
+                </xs:appinfo>
+                <xs:documentation>
+                  <attref>reducek</attref> is <pre>"true"</pre> if <inlinemath>{\mathbf k}</inlinemath>-points are to be reduced with crystal
+                  symmetries for screening. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="vkloff" type="vect3d"
+              default="-1.0d0 -1.0d0 -1.0d0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>vkloffscr</oldname>
+                </xs:appinfo>
+                <xs:documentation><inlinemath>{\mathbf k}</inlinemath>-point offset for screening.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="rgkmax" type="fortrandouble"
+              default="0.0d0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>rgkmaxscr</oldname>
+                </xs:appinfo>
+                <xs:documentation>The smallest muffin-tin radius times <pre>gkmax</pre> for
+                  screening.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nempty" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nemptyscr</oldname>
+                </xs:appinfo>
+                <xs:documentation>Number of empty states.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="screentype" default="full">
+              <xs:annotation>
+                <xs:documentation>Defines which type of screening is to be used.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="full"/>
+                  <xs:enumeration value="diag"/>
+                  <xs:enumeration value="noinvdiag"/>
+                  <xs:enumeration value="longrange"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" ex:unit=""  name="quasiparticle_correction" default="none">
+              <xs:annotation>
+                <xs:documentation>Define if quasi-particle correction of the band should be applied to the screening. So far: only scissor correction concerned, no GW.</xs:documentation>
+              </xs:annotation>
+               <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="none"/>
+                  <xs:enumeration value="scissor"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="skipdoneq" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to skip the calculation for done q points.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="terminate_if_size_is_wrong" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> If <attref>skipdoneq</attref> is <pre>"true"</pre> and <attref>terminate_if_size_is_wrong</attref> set to <pre>"true"</pre> and  exciting terminates 
+                with an error message if the size of the dielectric matrix file of a done q-point is not as expected. Else the q-point is recalculated and the file is overwritten.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        
+        <xs:element ex:importance="experimental" ex:unit="" name="phonon_screening" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="file_type" default="quantum_espresso">
+              <xs:annotation>
+                <xs:documentation>(experimental) File type of phonon_file and zstar_file, i.e. specifies if the files were produced by quantum espresso or exciting.
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="exciting"/>
+                  <xs:enumeration value="quantum_espresso"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="phonon_file" type="xs:string" use="required">
+              <xs:annotation>
+                <xs:documentation>(experimental) File containing phonon frequencies + eigvecs at all reducible q-points of the BSE-calculation. Valid file types i) Quantum Espresso: matdyn.eig produced from matdyn.x
+                  ii) exciting: PHONON.OUT from a phonon calculation (see the corresponding phonon tutorial) 
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" ex:unit="" name="zstar_file" type="xs:string"  use="required">
+              <xs:annotation>
+                <xs:documentation>(experimental) File containing Born-effective charges and high frequency dielectric matrix. Valid file types i) Quantum Espresso: xxx.dyn1 (dynamical matrix at q=0) procuded from ph.x, ii) exciting: EPSINFZSTAR.OUT 
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="experimental" type="fortrandouble" ex:unit="Hartree" name="excitation_energy"  use="required">
+              <xs:annotation>
+                <xs:documentation>(experimental) Energy of the excited state for self-consistent BSE obtained with purely electronic screening. Note that with the k-grid densities currently feasible with exciting, this quantity is usually unconverged.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>       
+            <xs:attribute ex:importance="experimental" type="fortrandouble" ex:unit="Bohr" name="alat_qe"  use="required">
+              <xs:annotation>
+                <xs:documentation>(experimental) Lattice constant as assumed by Quantum Espresso. Needed to compare q-vectors written to file by QE.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>       
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="experimental" ex:unit="" name="expand_eps" minOccurs="0">
+          <xs:complexType>
+              <xs:attribute ex:unit="" name="supercell_1" type="integertriple"
+              default="1 1 1">
+              <xs:annotation>
+                <xs:documentation> Dimensions of the supercell of the first component, given as m x n x l.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+             <xs:attribute ex:unit="" name="supercell_2" type="integertriple"
+              default="1 1 1">
+              <xs:annotation>
+                <xs:documentation> Dimensions of the supercell of the first component, given as m x n x l.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="BSE" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="solver" default="direct">
+              <xs:annotation>
+                <xs:documentation>
+                  Solver that is used to solve BSE:
+                  <list>
+                      <li>direct  - setup full Hamiltonian and diagonalize it directly.</li>
+                      <li>fastBSE - fastBSE solver.</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="direct">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>0</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="fastBSE">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>1</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="outputlevel" default="normal">
+              <xs:annotation>
+                <xs:documentation>
+                  Specify amount of information which is printed to files:
+                  <list>
+                      <li>normal - (default) standard information</li>
+                      <li>exper   - detailed output</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="normal">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>0</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="expert">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>1</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nosym" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nosymbse</oldname>
+                </xs:appinfo>
+                <xs:documentation> Set to <pre>"true"</pre> if no symmetry information should be
+                  used for BSE. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="distribute" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  Distribute the diagonalization of the BSH by calling a ScaLAPACK routine. If exciting is built without
+                  ScaLAPACK, this parameter has no effect.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="readstatetask446" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  Set to false if you want to skip the reading of the STATE.OUT in the task 446. Attention: Skips also
+                  consistency checks that are normally performed during the read process.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="brixshdf5" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  Set to true if you need output for BRIXS.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="measure" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to write out measures for the resonant-anti-resonat coupling.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="efind" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to solve the BSE Hamiltonian only for needed solutions with respect to desired energy window.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="eecs" type="xs:integer"
+              default="3">
+              <xs:annotation>
+                <xs:documentation>Estimated BSE eigenvalue cluster size.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="econv" type="vect2d" default="0.0d0 0.0d0">
+              <xs:annotation>
+                <xs:documentation> Additional energy for KS transitions to be included in the construction of the BSE hamiltoninan. Spectrum
+                  for a desired energy window needs to be converged with respect to this parameter. First/second entry is convergence energy for the
+                  lower/upper end of the spectrum.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="coupling" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to perform BSE without Tamm-Dancoff approximation.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="chibarq" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to use the modified $\bar{\chi}$ also for finite q.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="checkposdef" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to check positive definitness of the auxilliary matrix used in BSE+TI.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="noneqocc" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to calculate XS (e.g. BSE) momentum matrix elements starting from an initial-state with non-equilibrium populations.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="noneqscr" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to calculate BSE screened interaction using an initial-state with non-equilibrium populations. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="xas" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to perform BSE X-rays absorption spectroscopy (XAS) calculation </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="xes" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to <pre>"true"</pre> to perform BSE X-rays emission spectroscopy (XES) calculation </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="xasspecies" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation>Species number for which the XAS is calculated.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="xasatom" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation>Atom number for which the XAS is calculated.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="xasedge" default="K">
+              <xs:annotation>
+                <xs:documentation>Defines the initial states of the XAS calculation.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="K"/>
+                  <xs:enumeration value="L1"/>
+                  <xs:enumeration value="L2"/>
+                  <xs:enumeration value="L3"/>
+                  <xs:enumeration value="L23"/>
+                  <xs:enumeration value="M1"/>
+                  <xs:enumeration value="M2"/>
+                  <xs:enumeration value="M3"/>
+                  <xs:enumeration value="M23"/>
+                  <xs:enumeration value="M4"/>
+                  <xs:enumeration value="M5"/>
+                  <xs:enumeration value="M45"/>
+                  <xs:enumeration value="N1"/>
+                  <xs:enumeration value="N2"/>
+                  <xs:enumeration value="N3"/>
+                  <xs:enumeration value="N23"/>
+                  <xs:enumeration value="N4"/>
+                  <xs:enumeration value="N5"/>
+                  <xs:enumeration value="N45"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="chibar0" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>chibar0</oldname>
+                </xs:appinfo>
+                <xs:documentation>
+                  When <attref>chibar0</attref> is <pre>"false"</pre>, the full polarizability is calculated at q=0, otherwise the reduced polarizability is determined.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="chibar0comp" type="xs:integer"
+              default="1">
+              <xs:annotation>
+                <xs:documentation>Direction for calculation of dielectric function at q=0.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="reducek" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>reducekbse</oldname>
+                </xs:appinfo>
+                <xs:documentation>
+                  <attref>reducek</attref> is <pre>"true"</pre> if <inlinemath>{\mathbf k}</inlinemath>-points are to be reduced with crystal
+                  symmetries for BSE. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="vkloff" type="vect3d"
+              default="-1.0d0 -1.0d0 -1.0d0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>vkloffbse</oldname>
+                </xs:appinfo>
+                <xs:documentation><inlinemath>{\mathbf k}</inlinemath>-point offset for BSE.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="rgkmax" type="fortrandouble"
+              default="0.0d0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>rgkmaxbse</oldname>
+                </xs:appinfo>
+                <xs:documentation>Smallest muffin-tin radius times
+                  <pre>gkmax</pre>.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="scrherm" type="xs:integer"
+              default="0">
+              <xs:annotation>
+                <xs:documentation> Method of how an almost Hermitian matrix is inverted. A value of
+                  0: invert full matrix (matrix is allowed to be not strictly Hermitian); a value of
+                  1: take the Hermitian average for inversion; a value of 2: assume Hermitian and
+                  use the upper triangle; a value of 3: assume Hermitian and use the lower
+                  triangle.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="fbzq" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>Set to <pre>"true"</pre> if q-point set is to be taken from the
+                  first Brillouin zone.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="sciavtype" default="spherical">
+              <xs:annotation>
+                <xs:documentation> Defines how the screened Coulomb interaction matrix is to be
+                  averaged (important for the singular terms). </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="spherical"/>
+                  <xs:enumeration value="screendiag"/>
+                  <xs:enumeration value="invscreendiag"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="sciavbd" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if the body of the screened Coulomb interaction is to be
+                  averaged (q=0). </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="sciavqhd" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if the head of the screened Coulomb interaction is to be
+                  averaged (q!=0). </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="sciavqwg" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if the wings of the screened Coulomb interaction are to be
+                  averaged (q!=0). </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="sciavqbd" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if the body of the screened Coulomb interaction is to be
+                  averaged (q!=0). </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="bsedirsing" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation><pre>"true"</pre> if effective singular part of direct term of BSE
+                  Hamiltonian is to be used.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="lmaxdielt" type="xs:integer"
+              default="14">
+              <xs:annotation>
+                <xs:documentation>Angular momentum cutoff of the spherical harmonics expansion of
+                  the dielectric matrix.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nleblaik" type="xs:integer"
+              default="5810">
+              <xs:annotation>
+                <xs:documentation>Number of points used for the Lebedev-Laikov grids must be
+                  selected according to V.I. Lebedev, and D.N. Laikov, Doklady Mathematics, 59
+                  (1999) 477.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="iqmtrange" type="integerpair"
+              default="1 1">
+              <xs:annotation>
+                <xs:documentation>For which points in the q-point list should the BSE
+                  Matrix be constructed. A value of iqmtrange(1)=-1 uses all listed Q-points.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nexc" type="xs:integer"
+              default="-1">
+              <xs:annotation>
+                <xs:documentation>Number of excitons (eigensolutions) to be considered in a BSE
+                  calculation. The default corresponds to all.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nstlbse" type="integerquadrupel"
+              default="0 0 0 0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nbfbse,nafbse</oldname>
+                </xs:appinfo>
+                <xs:documentation>Range of bands included for the BSE calculation. The first pair of
+                  numbers corresponds to the band index for local orbitals and valence states
+                  (counted from the lowest eigenenergy), the second pair corresponds to the band
+                  index of the conduction states (counted from the Fermi level).</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="nstlxas" type="integerpair"
+              default="0 0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nbfbse,nafbse</oldname>
+                </xs:appinfo>
+                <xs:documentation>Range of bands included for the BSE calculation. The pair corresponds to the band
+                  index of the conduction states (counted from the Fermi level).</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="nstlbse_noneq" type="integerquadrupel"
+              default="0 0 0 0">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nbfbse,nafbse</oldname>
+                </xs:appinfo>
+                <xs:documentation>
+                  Range of bands included for the BSE calculation when starting from non equilibrium occupations.
+                  The first pair selects the range of bands that are excited from, the second pair the bands that are
+                  excited to. In case of a XAS calculation, the first pair is ignored. Unlike to <attref>nstlbse</attref>
+                  all elements count from the first valence band. If not set the whole range of bands is considered.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="aresbse" type="xs:boolean"
+              default="true">
+              <xs:annotation>
+                <xs:documentation> Is set to <pre>"true"</pre> if to consider the anti-resonant part
+                  for the BSE spectrum. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            
+            <xs:attribute ex:importance="experimental" ex:unit="" name="nosymspec" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to  <pre>"true"</pre> if the dielectric function should not be symmetrized wrt to the crystal structure.    </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            
+              <xs:attribute ex:importance="experimental" ex:unit="" name="dichroism" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation> Set to  <pre>"true"</pre> if valley-slective circular dichroism should be computed.   </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="bsetype" default="singlet">
+              <xs:annotation>
+                <xs:documentation>Defines which parts of the BSE Hamiltonian are to be
+                  considered.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="IP"/>
+                  <xs:enumeration value="RPA"/>
+                  <xs:enumeration value="singlet"/>
+                  <xs:enumeration value="triplet"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            
+            <xs:attribute ex:importance="expert" ex:unit="" name="cuttype" default="none">
+              <xs:annotation>
+                <xs:documentation>Defines how the Coulomb potential is to be truncated. Used for lower dimentional
+                systems.</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="none"/>
+                  <xs:enumeration value="0d"/>
+                  <xs:enumeration value="2d"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="blocks" default="both">
+              <xs:annotation>
+                <xs:documentation>Defines which blocks of the BSE Hamiltonian are to be
+                  set up (resonant-resonat, resonant-anti-resonant or both).</xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="rr"/>
+                  <xs:enumeration value="ra"/>
+                  <xs:enumeration value="both"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="ngridksub" type="integertriple"
+              default="1 1 1">
+              <xs:annotation>
+                <xs:documentation> The sub-grid of a BSE double grid run. Any value larger than
+                1 triggers a computation following this scheme: the BSE is solved several times on coarse
+                grids, as given by <attref>ngridk</attref> and <attref>ngridq</attref>, which are shifted
+                to all symmetry non-equivalent points of the sub-grid. The latter are distributed
+                uniformly between the k-points of the coarse grid. The final results are obtained by
+                averaging all the spectra yielded in this way, what is expected to be almost as good as
+                solving the BSE on the fine grid, at much less computational cost.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="fastBSE" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="seed" default="clock">
+              <xs:annotation>
+                <xs:documentation>
+                  Specify the solver type for solving the BSE:
+                  <list>
+                    <li>clock - (default) Seed random number generation with the system time.</li>
+                    <li>fixed - Use always the same seed (for testing).</li>
+                  </list>
+                </xs:documentation>
+              </xs:annotation>
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="clock">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>0</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                  <xs:enumeration value="fixed">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldnr>1</oldnr>
+                      </xs:appinfo>
+                    </xs:annotation>
+                  </xs:enumeration>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="saveQ" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>nosymbse</oldname>
+                </xs:appinfo>
+                <xs:documentation> Save transformation matrix <inlinemath> Q_k </inlinemath> from the Lanczos iterations.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="ngridr" use="optional" type="integertriple" default="5 5 5">
+              <xs:annotation>
+                <xs:documentation>
+                  Sampling of the real space grid for calculating the wavefunctions on.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="cvtsteplim" use="optional" type="xs:integer" default="100">
+              <xs:annotation>
+                <xs:documentation>
+                  Number sub matrix size
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>                
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="cvttol" use="optional" type="fortrandouble" default="1e-2">
+              <xs:annotation>
+                <xs:documentation>
+                  Tolerance for deciding if the cluster centroids are element wise the same as in the previous CVT step.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="nlanczos" use="optional" type="xs:integer" default="100">
+              <xs:annotation>
+                <xs:documentation>
+                  Number Lanczos iterations
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+            <xs:attribute ex:importance="expert" ex:unit="" name="nisdf" use="optional" type="integertriple" default="10 10 10">
+              <xs:annotation>
+                <xs:documentation>
+                  Number ISDF interpolation points for the wavefunction pair product. The first value is used for the exchange interaction kernel,
+                  The second and third for pairs of occupied and unoccupied wavefunctions respectly, used for the calculation of the screened 
+                  interaction kernel.
+                </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="transitions" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation>Describe transitions between Kohn-Sham states for the calculation of
+              the Kohn-Sham response function (and screening) here. Individual transitions as well
+              as a range (or a list) of initial and final states can be defined.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:all>
+              <xs:element ex:importance="expert" ex:unit="" name="individual" minOccurs="0"
+                maxOccurs="1">
+                <xs:annotation>
+                  <xs:documentation>A list of individual transitions consisting of an initial state
+                    a final state and a <inlinemath>{\mathbf k}</inlinemath>-point is given here. If the list is empty, no transitions
+                    are considered.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element ex:importance="expert" ex:unit="" name="trans" minOccurs="0"
+                      maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation> An individual transition consisting of an initial state a
+                          final state and a <inlinemath>{\mathbf k}</inlinemath>-point is given here. Values of zero correspond to the
+                          inclusion of all initial and final states and all <inlinemath>{\mathbf k}</inlinemath>-points and can be used
+                          as "wildcards" (default). Therefore, an empty element amounts to include
+                          all transitions.</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute ex:importance="expert" ex:unit="" ref="action" use="optional"
+                          default="include">
+                          <xs:annotation>
+                            <xs:documentation>Select to include or exclude states. If a state is
+                              included as well as excluded several times the last definition (in the
+                              sequence of individual transitions) counts.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="kpointnumber"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Number of <inlinemath>{\mathbf k}</inlinemath>-points to be considered. A value of zero
+                              (default) means to include all <inlinemath>{\mathbf k}</inlinemath>-points. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="initial"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Initial state of individual transition. A value of
+                              zero (default) means to include all states. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="final"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Final state of individual transition. A value of zero
+                              (default) means to include all states. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element ex:importance="expert" ex:unit="" name="ranges" minOccurs="0"
+                maxOccurs="1">
+                <xs:annotation>
+                  <xs:documentation>A list of ranges of transitions (initial state as well as final
+                    state ranges) and a <inlinemath>{\mathbf k}</inlinemath>-point are given here. An empty list amounts to no
+                    transitions at all.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element ex:importance="expert" ex:unit="" name="range" minOccurs="0"
+                      maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>A range of transitions (for initial as well as final
+                          states) is given here. A range consists of a "start" and a "stop" values
+                          as well as a <inlinemath>{\mathbf k}</inlinemath>-point. Values of zero correspond to starting at the first
+                          state and stopping at the last state and considering all <inlinemath>{\mathbf k}</inlinemath>-points. They
+                          can be used as "wildcards" (default). Therefore, an empty element
+                          corresponds to the full initial/final state range for all
+                          <inlinemath>{\mathbf k}</inlinemath>-points.</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute ex:importance="expert" ex:unit="" ref="action" use="optional"
+                          default="include">
+                          <xs:annotation>
+                            <xs:documentation>Select to include or exclude states. If a state is
+                              included as well as excluded several times the last definition (in the
+                              sequence of individual transitions) counts.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" ref="statestype"
+                          use="required">
+                          <xs:annotation>
+                            <xs:documentation>Select for initial or final state
+                              range.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="kpointnumber"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Number of <inlinemath>{\mathbf k}</inlinemath>-point to be considered. A value of zero
+                              (default) means to include all <inlinemath>{\mathbf k}</inlinemath>-point. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="start"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Start value (first state) for range. A value of zero
+                              (default) means to start from the first state. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="stop"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Stop value (last state) for range. A value of zero
+                              (default) means to stop at the last state (no upper
+                              limit).</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element ex:importance="expert" ex:unit="" name="lists" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                  <xs:documentation>A list of initial and final state entries to be considered for
+                    transitions. An empty list amounts to no transitions at all.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element ex:importance="expert" ex:unit="" name="istate" minOccurs="0"
+                      maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>An initial or final state and corresponding <inlinemath>{\mathbf k}</inlinemath>-point is
+                          given here. Values of zero correspond to considering all initial/final
+                          states for all <inlinemath>{\mathbf k}</inlinemath>-points. They can be used as "wildcards" (default).
+                          Therefore, an empty element corresponds to the full initial/final state
+                          set for all <inlinemath>{\mathbf k}</inlinemath>-points.</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute ex:importance="expert" ex:unit="" ref="action" use="optional"
+                          default="include">
+                          <xs:annotation>
+                            <xs:documentation>Select to include or exclude states. If a state is
+                              included as well as excluded several times the last definition (in the
+                              sequence of individual transitions) counts.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" ref="statestype"
+                          use="required">
+                          <xs:annotation>
+                            <xs:documentation>Select for initial or final state
+                              list.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="kpointnumber"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>Number of <inlinemath>{\mathbf k}</inlinemath>-point to be consider. A value of zero
+                              (default) means to include all <inlinemath>{\mathbf k}</inlinemath>-point. </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute ex:importance="expert" ex:unit="" name="state"
+                          type="xs:integer" default="0">
+                          <xs:annotation>
+                            <xs:documentation>The state to be considered. A value of zero (default)
+                              means to include all states.</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:all>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" ref="qpointset" minOccurs="0" maxOccurs="1">
+          <xs:annotation>
+            <xs:documentation> Finite momentum transfer <inlinemath>{ \bf G}+{ \bf q}</inlinemath>\
+              vector. </xs:documentation>
+            <xs:appinfo>
+              <oldname>vgqlmt,nqptmt</oldname>
+            </xs:appinfo>
+          </xs:annotation>
+        </xs:element>
+
+        <xs:element ex:importance="expert" ex:unit="" name="tetra" maxOccurs="1" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute ex:importance="expert" ex:unit="" name="tetraocc" type="xs:boolean"
+              default="false"/>
+            <xs:attribute ex:importance="expert" ex:unit="" name="tetradf" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:documentation>
+                  <pre>"true"</pre> if tetrahedron method is used for the <inlinemath>{\mathbf k}</inlinemath>-space integration in the
+                  Kohn-Sham response function. </xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="kordexc" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>tetrakordexc</oldname>
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="cw1k" type="xs:boolean"
+              default="false">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>tetracw1k</oldname>
+                </xs:appinfo>
+              </xs:annotation>
+            </xs:attribute>
+            <xs:attribute ex:importance="expert" ex:unit="" name="qweights" type="xs:integer"
+              default="1">
+              <xs:annotation>
+                <xs:appinfo>
+                  <oldname>tetraqweights</oldname>
+                </xs:appinfo>
+                <xs:documentation>Choice of weights and nodes for the tetrahedron method and
+                  non-zero Q-point.</xs:documentation>
+              </xs:annotation>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:element ex:importance="expert" ex:unit="" ref="energywindow" maxOccurs="1" minOccurs="0"> </xs:element>
+
+
+      <xs:element ex:importance="expert" ex:unit="" name="BseTypeSet" minOccurs="0" maxOccurs="1">
+	  <xs:annotation>
+            <xs:documentation> Define a set of BSE types that are calculated in one run of the <attref>bse</attref> task
+            in the <attref>plan</attref> element. This element has no effect on any other tasks.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ex:importance="expert" ex:unit="" name="type" minOccurs="1"
+                maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute ex:importance="expert" ex:unit="" name="name" use="required">
+		    <xs:annotation>
+		      <xs:documentation>Define the BSE type.</xs:documentation>
+                      <xs:appinfo>
+                        <oldname>noreplace</oldname>
+                      </xs:appinfo>
+                    </xs:annotation>
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="IP">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>1</oldnr>
+                            </xs:appinfo>
+			    <xs:documentation>Calculate independent particle approximation.
+		            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>         
+                        <xs:enumeration value="RPA">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>2</oldnr>
+                            </xs:appinfo>
+			    <xs:documentation>Calculate random phase approximation.
+		            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+			<xs:enumeration value="singlet">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>3</oldnr>
+                            </xs:appinfo>
+			    <xs:documentation>Solve BSE for singlet spin configuration.
+		            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>         
+                        <xs:enumeration value="triplet">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>4</oldnr>
+                            </xs:appinfo>
+			    <xs:documentation>Solve BSE for triplet spin configuration.
+		            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+	<xs:element ex:importance="expert" ex:unit="" name="plan" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element ex:importance="expert" ex:unit="" name="doonly" minOccurs="0"
+                maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute ex:importance="expert" ex:unit="" name="task" use="required">
+                    <xs:annotation>
+                      <xs:appinfo>
+                        <oldname>noreplace</oldname>
+                      </xs:appinfo>
+                    </xs:annotation>
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+
+                        <!-- required workflow tasks below -->
+                        <xs:enumeration value="xsgeneigvec">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>301</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate eigenvectors, values and
+                              occupancies.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="tetcalccw">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>310</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate frequency-dependent weights for convolutions
+                              using the linear tetrahedron method. </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writepmatxs">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>320</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate momentum matrix elements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writeemat">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>330</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate q-dependent matrix
+                              elements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="planewave_elements">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>332</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate q-dependent matrix
+                              elements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="df">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>340</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate the Kohn-Sham response function checked in
+                              the code.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="df2">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>345</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate the Kohn-Sham response function taking into
+                              account the rigid shift of the BSE diagonal. ??? This is not a
+                              duplicate task, as the task-Nr. is referenced. checked in the code
+                              !</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="idf">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>350</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation> Set up simple xc-kernels, solve Dyson's equation for
+                              the full polarizability and determine the macroscopic dielectric
+                              function and other spectroscopic quantities.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="scrgeneigvec">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>401</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate eigenvectors, -values and occupancies for
+                              screening</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="scrtetcalccw">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>410</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate frequency-dependent weights for convolutions
+                              using the linear tetrahedron method for screening. </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="scrwritepmat">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>420</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate momentum matrix elements for
+                              screening.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="screen">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>430</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate RPA screening (ignoring scissor's
+                              shift).</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="phonon_screening">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>431</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate RPA screening (ignoring scissor's
+                              shift).</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="expand_add_eps">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>432</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation> For the two individual components of a bilayer heterostructure, this task  expands the dielectric matrix from the individual unit cells to the individual super-cells and adds the two contributions to obtain the dielectric matrix of the hetero-structure.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="write_dielectric_matrix">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>442</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Writes the dielectric matrix for the full set of non-reduced q-vectors.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="write_screened_coulomb">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>443</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Writes the screened coulomb interaction for the full set of non-reduced q-vectors.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        <xs:enumeration value="scrcoulint">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>440</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate direct term of BSE
+                              Hamiltonian.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="exccoulint">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>441</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate exchange term of BSE
+                              Hamiltonian.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="bse">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>445</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Bethe-Salpeter equation.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="bsegenspec">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>446</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Read BSE eigenvalues and regenerate dielectric and loss functions.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writebevec">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>447</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>ASCII output of BSE eigenvalues.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- Interpolate the excitonic weights onto a banstructure -->
+                        <xs:enumeration value="writekpathweights">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>448</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Interpolates excitonic weights onto a bandstructure.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- Survey transitions to be considered in the BSE -->
+                        <xs:enumeration value="bsesurvey">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>449</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>
+                              Surveys needed IP transitions given a selected energy window.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="kernxc_bse">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>450</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation> Calculate frequency dependent xc-kernel drived from
+                              the Bethe-Salpeter equation in first order. </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- experimental and debugging tasks below -->
+                        <xs:enumeration value="writebandgapgrid">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>23</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Estimate bandgap from regular grid.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="write_screen">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>452</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Writes screened Coulomb interaction to HDF5 file</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writepmat">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>120</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate momentum matrix elements
+                              (legacy).</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="dielectric">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>121</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Linear optics (legacy).</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="fastBSE_main">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>501</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Matrix free solution of the BSE.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="fastBSE_human_readable_output">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>502</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Write fastBSE results to human readable output.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="fastBSE_groundstate_properties">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>510</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Setup transitions for fastBSE.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="fastBSE_isdf_cvt">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>512</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate ISDF with CVT for fastBSE.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+
+                        <xs:enumeration value="writepmatasc">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>321</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>ASCII output of momentum matrix
+                              elements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="pmatxs2orig">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>322</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Convert momentum matrix elements file to old
+                              format.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writeoverlapxs">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>323</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate overlap matrix elements between core and conduction
+                              states.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                         <xs:enumeration value="write_pmat_hdf5_xs">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>324</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Write full p-matrix array to an hdf5 dataset.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writeematasc">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>331</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>ASCII output of q-dependent matrix
+                              elements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="writepwmat">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>335</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Calculate matrix elements of the plane wave (simple
+                              version for checking).</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="emattest">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>339</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Check relation between matr. el. of exp. and mom.
+                              matr. el.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="x0toasc">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>341</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>ASCII output of Kohn Sham response
+                              function.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="x0tobin">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>342</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Binary output of Kohn Sham response
+                              function.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="fxc_alda_check">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>398</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Check ALDA kernel.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="kernxc_bse3">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>451</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>BSE-kernel, straight-forward
+                              version.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        
+                        <xs:enumeration value="testxs">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>499</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Debug routine of xs-part.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="xsestimate">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>700</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Estimate disk-space, cpu-time and memory
+                              requirements.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- debugging main part -->
+                        <xs:enumeration value="testmain">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>999</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Debug routine of main part of code.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- Visualize BSE exciton wavefunction -->
+                        <xs:enumeration value="excitonWavefunction">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>710</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>
+                              Generate data to visualize the 6-d electron-hole wavefunction.
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <!-- import/export tasks below -->
+                        <xs:enumeration value="portstate(1)">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>900</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Generate STATE.xml file from STATE.OUT
+                              file.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="portstate(2)">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>901</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Generate STATE.OUT file from STATE.xml
+                              file.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="portstate(-1)">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>910</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Display information about STATE.OUT
+                              file.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+
+                        <xs:enumeration value="portstate(-2)">
+                          <xs:annotation>
+                            <xs:appinfo>
+                              <oldnr>911</oldnr>
+                            </xs:appinfo>
+                            <xs:documentation>Display information about STATE.xml
+                              file.</xs:documentation>
+                          </xs:annotation>
+                        </xs:enumeration>
+                        
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute ex:importance="essential" ex:unit="" name="bfieldc" type="vect3d"
+		    default="0.0d0 0.0d0 0.0d0 ">
+	<xs:annotation>
+	  <xs:documentation>
+	    This attribute overrides the homonym attribute from the groundstate/spin element.
+	  </xs:documentation>
+	</xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="dogroundstate" default="fromfile">
+	<xs:annotation>
+	  <xs:appinfo>
+	    <oldname>nonreplace</oldname>
+	  </xs:appinfo>
+          <xs:documentation> Decides if the ground state is calculated starting from scratch or using
+	  the densities from file.</xs:documentation>
+	</xs:annotation>
+	<xs:simpleType>
+	  <xs:restriction base="xs:string">
+	    <xs:enumeration value="fromscratch"/>
+	    <xs:enumeration value="fromfile"/>
+	  </xs:restriction>
+	</xs:simpleType>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="maxscl" type="xs:integer"
+		    default="1">
+	<xs:annotation>
+	  <xs:documentation>Upper limit of the self-consistency loop for the calculation of eigenvectors and eigenvalues
+	  from an existing ground-state calculation.</xs:documentation>
+	</xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="emattype" type="xs:integer" default="1">
+        <xs:annotation>
+          <xs:documentation>Type of matrix element generation (band-combinations). Should only be
+            referenced for experimental features. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="dfoffdiag" type="xs:boolean"
+        default="false">
+        <xs:annotation>
+          <xs:documentation>
+            <pre>"true"</pre> if also off-diagonal tensor elements for the interacting response
+            function are to be calculated. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="lmaxapwwf" type="xs:integer"
+        default="-1">
+        <xs:annotation>
+          <xs:documentation>Maximum angular momentum for APW functions for q-dependent matrix
+            elements.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="lmaxemat" type="xs:integer" default="3">
+        <xs:annotation>
+          <xs:documentation> Maximum angular momentum for Rayleigh expansion of <inlinemath>{\bf
+              q}</inlinemath>-dependent plane wave factor. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="emaxdf" type="fortrandouble"
+        default="1.0d10">
+        <xs:annotation>
+          <xs:documentation>Energy cutoff for the unoccupied states in the Kohn-Sham response
+            function and screening. This parameter ensures a cutoff at the specified energy and is
+            defined in addition to the <attref>nempty</attref> parameter.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="Hartree" name="broad" type="fortrandouble"
+        default="0.01d0">
+        <xs:annotation>
+          <xs:documentation>Lorentzian broadening for all spectra</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="Hartree" name="epsdfde" type="fortrandouble"
+        default="1.0d-8">
+        <xs:annotation>
+          <xs:documentation>The smallest energy difference for which the square of its inverse will
+            be considered in the Kohn-Sham response function. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="tevout" type="xs:boolean"
+        default="false">
+        <xs:annotation>
+          <xs:documentation>
+            <pre>"true"</pre> if energy outputs are in eV. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="xstype" use="required">
+        <xs:annotation>
+          <xs:documentation>Choice of excited state method: TDDFT, real-time TDDFT (RT-TDDFT) or BSE.</xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="TDDFT"/>
+            <xs:enumeration value="BSE"/>
+            <xs:enumeration value="RT-TDDFT"/>
+            <xs:enumeration value="fastBSE"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <!-- Here are experimental parameters -->
+      <xs:attribute ex:importance="expert" ex:unit="" name="skipgnd" type="xs:boolean" default="false">
+        <xs:annotation>
+          <xs:documentation>
+	    If set to <pre>"true"</pre>, recalculation of KS eigenvalues and eigenvectors is skipped.
+	  </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" ref="fastpmat" default="true">
+        <xs:annotation>
+          <xs:documentation> If set to <pre>"true"</pre>, a fast method to calculate APW-lo, lo-APW
+            and lo-lo parts of the momentum matrix elements in the muffin-tin is used.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+
+      <xs:attribute ex:importance="expert" ex:unit="" name="pwmat" default="fft" >
+        <xs:annotation>
+          <xs:documentation> Algorithm for calculating matrix elements of plane waves.
+             Matrix multiplications (mm) are better suited for small systems, while
+             fast Fourier transforms (fft) are appropriate for large systems.
+          </xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="fft"/>
+            <xs:enumeration value="mm"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+
+      <xs:attribute ex:importance="expert" ex:unit="" name="h5fname" type="xs:string"
+        default="bse_output.h5">
+        <xs:annotation>
+          <xs:documentation>Name of the hdf5 file to write the outputs to. Must end with <pre>.h5</pre>.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+
+      <xs:attribute ex:importance="expert" ex:unit="" name="h5gname" type="xs:string"
+        default="/">
+        <xs:annotation>
+          <xs:documentation>Name of the group in the hdf5 file to write the outputs to.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+
+      <xs:attribute ex:importance="expert" ex:unit="" name="writexsgrids" type="xs:boolean"
+        default="false">
+        <xs:annotation>
+          <xs:documentation><pre>"true"</pre> to write out k, k+q, g, g+k, g+q grids to file.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="tappinfo" type="xs:boolean"
+        default="false">
+        <xs:annotation>
+          <xs:documentation><pre>"true"</pre> to append info to output file.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="dbglev" type="xs:integer" default="0">
+        <xs:annotation>
+          <xs:documentation>Debugging level. Any value <inlinemath>{ > 0 }</inlinemath>  will
+            produce additional debug output. The large the value, the more information is
+            output.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="gqmaxtype" default="|G+q|">
+        <xs:annotation>
+          <xs:documentation>Defines the way the gqmax cutoff is applied for the selection of the
+            G-vectors. For <inlinemath>"|G+q|"</inlinemath> G vectors are selected such that
+              <inlinemath>{\bf G+q}</inlinemath> lies within the <attref>gqmax</attref> cutoff. For
+              <inlinemath>"|G|"</inlinemath> G vectors are selected such that <inlinemath>{\bf
+              G}</inlinemath> lies within the <pre>gqmax</pre> cutoff. </xs:documentation>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="|G+q|"> </xs:enumeration>
+            <xs:enumeration value="|G|"> </xs:enumeration>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="gqmax" type="fortrandouble"
+        default="0.0d0">
+        <xs:annotation>
+          <xs:documentation><inlinemath>{\bf |G+q|}</inlinemath> cutoff for Kohn-Sham response
+            function, screening and for expansion of Coulomb potential</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <!-- section of parameters from groundstate which are allowed to be different from the ones of the ground state run -->
+      <xs:attribute ex:importance="expert" ex:unit="" name="nosym" type="xs:boolean" default="false">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>nosymxs</oldname>
+          </xs:appinfo>
+          <xs:documentation>
+            <attref>nosym</attref> is <pre>"true"</pre> if no symmetry information should be used
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="ngridk" type="integertriple"
+        default="1 1 1">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>ngridkxs</oldname>
+          </xs:appinfo>
+          <xs:documentation><inlinemath>{\mathbf k}</inlinemath>-point grid sizes.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="vkloff" type="vect3d"
+        default="0.0d0 0.0d0 0.0d0 ">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>vkloffxs</oldname>
+          </xs:appinfo>
+          <xs:documentation> The <inlinemath>{\mathbf k}</inlinemath>-point set offset. All <inlinemath>{\mathbf k}</inlinemath>-points of a regular <inlinemath>{\mathbf k}</inlinemath>-mesh (a mesh
+            containing the Gamma point) are shifted by a constant vector given by <inlinemath>({\rm
+              vkloff}_1/N_1, {\rm vkloff}_2/N_2, {\rm vkloff}_3/N_3)</inlinemath>, where
+              <inlinemath> (N_1,N_2,N_3) </inlinemath> is the division of the <inlinemath>{\mathbf k}</inlinemath>-point mesh. It
+            should be selected such that all symmetries among the <inlinemath>{\mathbf k}</inlinemath>-points from the regular
+            (non-shifted) mesh are broken. An exception is the case of optical spectra without local
+            field effects where symmetries among <inlinemath>{\mathbf k}</inlinemath>-points are explicitly taken into account.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="reducek" type="xs:boolean"
+        default="false">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>reducekxs</oldname>
+          </xs:appinfo>
+          <xs:documentation>
+            <attref>reducek</attref> is <pre>"true"</pre> if <inlinemath>{\mathbf k}</inlinemath>-points are to be reduced (with crystal
+            symmetries). </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="ngridq" type="integertriple"
+        default="1 1 1">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>ngridqxs</oldname>
+          </xs:appinfo>
+          <xs:documentation>q-point grid sizes.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="reduceq" type="xs:boolean"
+        default="true">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>reduceqxs</oldname>
+          </xs:appinfo>
+          <xs:documentation>
+            <attref>reducek</attref> is <pre>"true"</pre> if q-points are to be reduced (with crystal
+            symmetries). </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="rgkmax" type="fortrandouble" default="0.0d0">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>rgkmaxxs</oldname>
+          </xs:appinfo>
+ 	  <xs:documentation>Smallest muffin-tin radius times <pre>gkmax</pre>. If set to zero (the default), this value defaults to the rgkmax set in the groundstate element.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="Hartree" name="swidth" type="fortrandouble"
+        default="0.001d0">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>swidthxs</oldname>
+            <olddefault default="0.01d0"/>
+          </xs:appinfo>
+          <xs:documentation>Width of the smooth approximation to the Dirac delta function (must be >
+            0).</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="expert" ex:unit="" name="nempty" type="xs:integer" default="5">
+        <xs:annotation>
+          <xs:appinfo>
+            <oldname>nemptyxs</oldname>
+          </xs:appinfo>
+          <xs:documentation> Number of empty states. This parameter determines the energy cutoff for
+            the excitation spectra. For determining the number of states related to an energy
+            cutoff, perform one iteration of a SCF calculation, setting <attref>nempty</attref> to a
+            higher value and check the <filename>EIGVAL.OUT</filename>. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute ex:importance="essential" ex:unit="Hartree" ref="scissor" default="0.0d0">
+        <xs:annotation>
+          <xs:documentation>Scissors correction to correct the conduction band
+            energies.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
